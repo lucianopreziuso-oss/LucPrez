@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Missione 1945</title>
+<meta name="claude:search" content="Gioco educativo in italiano sulla Seconda guerra mondiale (1939-1945) per studenti Esabac B1/B2. Sei tappe da sbloccare: quiz sull'inizio della guerra, memory dei protagonistes, smistamento vittorie dell'Asse o degli Alleati, anagrammi, linea del tempo 1943-1945 e vero o falso lampo. Cronometro, voti su 10, stelle e pagella finale, in stile manifesto Art déco verde petrolio, oro e carta da pacchi. Simile a un gioco di ripasso di storia o a un escape game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Limelight&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7d09d,#17120d);--pn:light-dark(#f8eed6,#261e16);--ink:light-dark(#1d1711,#f2e6cb);--mu:light-dark(#5c4d39,#bcaa8a);--rd:light-dark(#b3261e,#ff7366);--tl:light-dark(#12545a,#5fc4c0);--hd:light-dark(#12545a,#0b2a2d);--gd:#d4a33c;--ok:light-dark(#1d6b39,#78d898);--ln:light-dark(#c3a56b,#4a3b2c);--on:light-dark(#fff,#160d0a);--sh:light-dark(#1d1711,#000);--cr:#f3e7cc}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:Limelight,Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h3{font-size:19px;margin:0 0 8px}
+button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
+:focus-visible{outline:3px solid var(--rd);outline-offset:2px}
+.wrap{max-width:900px;margin:0 auto;padding-inline:max(16px,4vw)}.pad{padding-block:24px 56px}
+.btn{min-height:48px;padding:10px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--rd);color:var(--on);font-weight:700;box-shadow:3px 3px 0 var(--sh)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sh)}.btn.ghost{background:var(--pn);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.ic{width:1.2em;height:1.2em;fill:currentColor;flex:none}
+.sv{width:22px;height:22px;fill:none;stroke:var(--gd);stroke-width:2;stroke-linejoin:round}.sv.on{fill:var(--gd)}.stars{display:inline-flex;gap:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:20;background:var(--hd);color:var(--cr);border-bottom:3px solid var(--gd)}
+.bar .wrap{display:flex;align-items:center;gap:10px;min-height:56px}
+.logo{background:none;border:0;padding:6px 0;font-family:Limelight,Georgia,serif;font-size:22px;color:var(--cr);margin-right:auto}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:rgba(0,0,0,.25);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ib{min-width:44px;min-height:44px;display:grid;place-items:center;border-radius:10px;border:2px solid rgba(243,231,204,.45);background:none;color:var(--cr)}
+.ib[aria-pressed=false]{opacity:.6}
+</style>
+<div class="bar"><div class="wrap">
+  <button class="logo" id="homeBtn">Missione 1945</button>
+  <span class="pill" id="starTot">★ 0/18</span>
+  <button class="ib" id="sndBtn" aria-pressed="true" aria-label="Audio attivo"></button>
+</div></div>
+
+<main>
+<section id="home">
+<style>
+.hero{background:var(--hd);color:var(--cr);overflow:hidden;border-bottom:6px solid var(--gd)}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;align-items:end;padding-top:clamp(20px,4vw,44px)}
+.htxt{padding-bottom:32px}
+.hero .kick{margin:0 0 8px;color:var(--gd);font-weight:700}
+.hero h1{font-size:clamp(42px,8vw,52px);color:var(--cr)}
+.hero .lead{font-size:18px;max-width:38ch;margin:12px 0 18px;color:#eadfc3}
+.hero label{display:block;font-weight:700;margin-bottom:6px}
+.hero input{width:100%;max-width:340px;min-height:48px;font:inherit;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid var(--gd);background:var(--cr);color:#1d1711}
+.art{position:relative;justify-self:center;width:min(100%,380px)}
+.sun{position:absolute;inset:6% -4% 0;border-radius:999px 999px 0 0;background:repeating-conic-gradient(from -90deg at 50% 100%,rgba(212,163,60,.5) 0 5deg,transparent 5deg 10deg)}
+.art svg{position:relative;display:block;width:100%;height:auto}
+.hand{transform-box:fill-box;transform-origin:0 0;animation:spin 8s steps(40) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:640px){.heroin{grid-template-columns:minmax(0,1fr)}.htxt{padding-bottom:4px}.art{width:min(80%,300px)}}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:24px 0 8px}
+.stat{background:var(--pn);border:2px solid var(--ink);border-radius:14px;padding:12px 14px}
+.stat b{display:block;font-family:Limelight,Georgia,serif;font-weight:400;font-size:clamp(28px,6vw,40px);line-height:1.05;color:var(--rd)}
+.stat span{font-size:14px;color:var(--mu);line-height:1.2;display:block}
+.homeh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin-top:28px}
+.homeh h2{font-size:clamp(28px,5vw,36px)}
+.route{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px;position:relative}
+.route::before{content:"";position:absolute;left:30px;top:24px;bottom:24px;border-left:4px dashed var(--ln)}
+.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:center;position:relative}
+.med{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-family:Limelight,Georgia,serif;font-size:17px;background:var(--rd);color:var(--on);border:3px solid var(--gd);box-shadow:0 0 0 4px var(--bg)}
+.st.done .med{background:var(--tl)}.st.lock .med{background:var(--ln);color:var(--mu)}
+.st.cur .med{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{transform:scale(1.08)}}
+.node{display:flex;align-items:center;gap:12px;width:100%;min-height:76px;text-align:left;background:var(--pn);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 var(--sh)}
+.st.lock .node{opacity:.62;box-shadow:none;border-style:dashed}
+.nt{flex:1}.nt b{display:block;font-size:17px;line-height:1.25}.nt small{color:var(--mu);font-size:14px}
+.nr{display:grid;justify-items:end;gap:2px;flex:none}.nr em{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+.nr .new{color:var(--rd)}.nr .ic{width:26px;height:26px;color:var(--mu)}
+</style>
+<header class="hero">
+  <div class="wrap heroin">
+    <div class="htxt">
+      <p class="kick">Agenzia del Tempo · fascicolo 1939-1945</p>
+      <h1>Missione 1945</h1>
+      <p class="lead">Agente, sei precipitato nel 1939: la Seconda guerra mondiale è appena scoppiata. Sei tappe, un cronometro e un voto su 10 ogni volta.</p>
+      <label for="agent">Il tuo nome in codice</label>
+      <input id="agent" maxlength="20" autocomplete="off" placeholder="Es.: Agente Giulia">
+    </div>
+    <div class="art" aria-hidden="true">
+      <div class="sun"></div>
+      <svg viewBox="0 0 320 270">
+        <defs><radialGradient id="gl" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#3fa7a2"/><stop offset="1" stop-color="#082f33"/></radialGradient></defs>
+        <ellipse cx="160" cy="262" rx="120" ry="9" fill="#000" opacity=".22"/>
+        <path d="M122 262h76l-10-18h-56z" fill="#8a6420"/><path d="M122 262h76l-3-5h-70z" fill="#5e4413"/>
+        <rect x="155" y="212" width="10" height="34" fill="#8a6420"/>
+        <circle cx="160" cy="124" r="88" fill="url(#gl)"/>
+        <g fill="none" stroke="#efdcab" stroke-opacity=".45" stroke-width="2">
+          <ellipse cx="160" cy="124" rx="38" ry="88"/><ellipse cx="160" cy="124" rx="70" ry="88"/><path d="M160 36v176"/>
+          <path d="M80 88q80 18 160 0M72 124h176M80 160q80 18 160 0"/>
+        </g>
+        <path d="M128 70q20-16 44-7 14 8 30 1 12 11-3 22-17 7-10 19 4 15-13 17-12-8-25-2-15-6-11-21-19-9-12-29z" fill="#e7d09d"/>
+        <path d="M150 134q24-5 31 13 6 22-9 39-11 11-18-4-9-20-4-48z" fill="#e7d09d"/>
+        <path d="M206 80q16-6 26 6 6 14-8 18-14-2-18-24z" fill="#e7d09d" opacity=".85"/>
+        <path d="M104 64a88 88 0 0 1 40-26" stroke="#fff" stroke-opacity=".35" stroke-width="7" stroke-linecap="round" fill="none"/>
+        <path d="M160 28a96 96 0 0 1 0 192" fill="none" stroke="#d4a33c" stroke-width="6"/>
+        <g transform="translate(40 14)"><path d="M0 0h118l-9 13 9 13H0l9-13z" fill="#b3261e"/><text x="59" y="18" text-anchor="middle" fill="#fff" font-size="14" font-weight="700" font-family="Atkinson Hyperlegible, sans-serif">1939 → 1945</text></g>
+        <g transform="translate(250 198)">
+          <ellipse cx="4" cy="48" rx="36" ry="6" fill="#000" opacity=".2"/>
+          <rect x="-7" y="-55" width="14" height="12" rx="3" fill="#d4a33c"/><rect x="-3" y="-46" width="6" height="8" fill="#8a6420"/>
+          <circle r="42" fill="#f3e7cc" stroke="#1d1711" stroke-width="5"/>
+          <circle r="34" fill="none" stroke="#b3261e" stroke-width="3" stroke-dasharray="2 8.68"/>
+          <line x1="0" y1="0" x2="0" y2="-24" stroke="#1d1711" stroke-width="4" stroke-linecap="round"/>
+          <line class="hand" x1="0" y1="0" x2="20" y2="11" stroke="#b3261e" stroke-width="3" stroke-linecap="round"/>
+          <circle r="4.5" fill="#1d1711"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+<div class="wrap pad">
+  <div class="stats">
+    <div class="stat"><b id="sStars">0</b><span>stelle su 18</span></div>
+    <div class="stat"><b id="sDone">0</b><span>tappe superate su 6</span></div>
+    <div class="stat"><b id="sAvg">–</b><span>media generale /10</span></div>
+  </div>
+  <div class="homeh">
+    <h2>La tua missione in 6 tappe</h2>
+    <button class="btn ghost" id="bulBtn">Vedi la mia pagella</button>
+  </div>
+  <ol class="route" id="route"></ol>
+</div>
+<style>
+.foot{background:var(--hd);color:var(--cr);border-top:6px solid var(--gd);padding-block:28px 40px}
+.foot h3{font-family:Limelight,Georgia,serif;font-weight:400;font-size:22px}
+.foot p{font-size:15px;max-width:70ch;color:#e3d5b4;margin:0 0 8px}
+.foot .btn{background:transparent;color:var(--cr);border-color:var(--cr);box-shadow:none}
+.foot .btn.warn{border-color:#ff9d93;color:#ffb3aa}
+</style>
+<footer class="foot"><div class="wrap">
+  <h3>Spazio adulti</h3>
+  <p>Contenuti sulla Seconda guerra mondiale (1939-1945), pensati per studenti Esabac di livello B1/B2: inizio del conflitto, Asse e Alleati, battaglie decisive, Resistenza e Shoah, liberazione e fine della guerra. Il voto su 10 combina la precisione (fino a 8,5 punti) e la rapidità (fino a 1,5 punti). Serve almeno 6 per sbloccare la tappa successiva.</p>
+  <p>I progressi vengono salvati solo in questo browser.</p>
+  <div class="acts">
+    <button class="btn" id="allBtn">Sblocca tutte le tappe</button>
+    <button class="btn warn" id="resetBtn">Azzera tutto</button>
+  </div>
+</div></footer>
+</section>
+
+<section id="brief" hidden>
+<style>
+.crumb{color:var(--rd);font-weight:700;margin:0 0 6px}
+#brief h2{font-size:clamp(32px,6vw,46px)}
+.tag{display:inline-block;margin:14px 0 22px;padding:5px 14px;border-radius:999px;background:var(--tl);color:var(--on);font-weight:700;font-size:15px}
+.blocks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin-top:10px}
+.blk{background:var(--pn);border:2px solid var(--ink);border-radius:14px;padding:14px 16px;box-shadow:4px 4px 0 var(--sh)}
+.blk b{display:block;font-family:Limelight,Georgia,serif;font-weight:400;font-size:21px;line-height:1.15;color:var(--tl);margin-bottom:6px}
+.blk p{margin:0}
+.rules{margin-top:22px;border:2px dashed var(--ink);border-radius:14px;padding:14px 16px}
+.rules p{margin:6px 0 0}.rec{color:var(--mu);font-weight:700}
+</style>
+<div class="wrap pad">
+  <p class="crumb" id="bStep"></p>
+  <h2 id="bTitle"></h2>
+  <span class="tag" id="bGame"></span>
+  <h3>Cosa devi sapere</h3>
+  <div class="blocks" id="bBlocks"></div>
+  <div class="rules">
+    <h3>Regole del gioco</h3>
+    <p id="bRules"></p>
+    <p>Voto su 10: precisione + rapidità. Serve almeno 6 per sbloccare la tappa successiva.</p>
+    <p class="rec" id="bRec"></p>
+  </div>
+  <div class="acts">
+    <button class="btn" id="bGo">Avvia il cronometro ▶</button>
+    <button class="btn ghost" id="bBack">Torna alla mappa</button>
+  </div>
+</div>
+</section>
+
+<section id="game" hidden>
+<style>
+.hud{position:sticky;top:59px;z-index:15;background:var(--bg);border-bottom:2px solid var(--ink)}
+.hudin{display:flex;align-items:center;gap:8px;min-height:58px}
+.hudin b{flex:1;font-size:16px;line-height:1.2}
+.x{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--ink);background:var(--pn);font-weight:700}
+.hud .pill{background:var(--pn);border:2px solid var(--ink)}
+.hud .clock{background:var(--ink);color:var(--bg);border-color:var(--ink);font-size:18px}
+.card{background:var(--pn);border:2px solid var(--ink);border-radius:16px;padding:18px;box-shadow:4px 4px 0 var(--sh)}
+.qn{color:var(--mu);font-weight:700;margin:0 0 10px;font-size:15px}
+.q{font-size:clamp(20px,4.5vw,26px);line-height:1.25;margin:0}
+.hint{margin:0 0 14px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin-top:16px}
+.opt{min-height:56px;text-align:left;padding:12px 16px;border-radius:12px;border:2px solid var(--ink);background:var(--pn);font-weight:700}
+.opt:disabled:not(.right):not(.wrong){opacity:.5}
+.right{background:var(--ok)!important;color:var(--on)!important;border-color:var(--ok)!important}
+.wrong{background:var(--rd)!important;color:var(--on)!important}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{position:relative;aspect-ratio:4/5;border:0;padding:0;background:none;perspective:700px}
+.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+.mc.on .in{transform:rotateY(180deg)}
+.bk,.fc{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;justify-items:center;gap:6px;padding:8px;text-align:center}
+.bk{background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(212,163,60,.3) 8px 10px),var(--hd);color:var(--gd);font-family:Limelight,Georgia,serif;font-size:22px;border:3px solid var(--gd)}
+.fc{transform:rotateY(180deg);background:var(--pn);border:2px solid var(--ink);font-weight:700;font-size:15px;line-height:1.2}
+.fc .ic{width:26px;height:26px;color:var(--rd)}.fc.c .ic{color:var(--tl)}
+.mc.ok .fc{border:3px solid var(--ok);background:light-dark(#dcefe1,#173222)}
+.fact{margin-top:16px;padding:12px 16px;border-left:5px solid var(--gd);background:var(--pn);border-radius:0 12px 12px 0}
+.tcard{font-size:clamp(21px,5vw,28px);font-weight:700;text-align:center;min-height:150px;display:grid;place-items:center;line-height:1.25}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.bin{min-height:88px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;align-content:center;gap:4px;font-weight:700;font-size:17px;padding:10px;box-shadow:3px 3px 0 var(--sh);line-height:1.2}
+.bin .ic{width:32px;height:32px}
+.bin.d,.bin.vt{background:light-dark(#d3eaea,#123a3d)}.bin.t,.bin.vf{background:light-dark(#f3d5ce,#3d1714)}
+.bin.vt,.bin.vf{font-family:Limelight,Georgia,serif;font-weight:400;font-size:26px}
+.def{font-size:18px;margin-bottom:18px}
+.slots,.tiles{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
+.slots{margin-bottom:18px}
+.slot,.tile{width:clamp(26px,7.6vw,44px);height:48px;border-radius:9px;border:2px solid var(--ink);font-weight:700;font-size:20px;display:grid;place-items:center;padding:0}
+.slot{background:transparent;border-style:dashed}.slot.f{background:var(--pn);border-style:solid}
+.slot.lk{background:var(--tl);color:var(--on);border-style:solid}
+.tile{background:var(--gd);color:#1d1711;box-shadow:2px 2px 0 var(--sh)}.tile:disabled{opacity:.18;box-shadow:none}
+.msg{min-height:1.5em;color:var(--rd);font-weight:700;text-align:center;margin:12px 0 0}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pool{display:grid;gap:8px}
+.ev{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--pn);font-weight:700;box-shadow:3px 3px 0 var(--sh)}
+.sub{margin-top:24px}
+.tl{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:4px solid var(--gd);display:grid;gap:8px}
+.tl li{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;padding:8px 12px;background:var(--pn);border-radius:10px}
+.tl li::before{content:"";position:absolute;left:-28px;top:13px;width:16px;height:16px;border-radius:50%;background:var(--rd);border:3px solid var(--bg)}
+.dt{font-weight:700;color:var(--rd)}.tl .empty{display:block;color:var(--mu)}
+@media(max-width:420px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
+.tbar{height:12px;border-radius:99px;background:var(--ln);overflow:hidden;margin-bottom:14px}
+.tbar i{display:block;height:100%;width:100%;background:var(--rd);transition:width .1s linear}
+.vfq{font-size:clamp(20px,4.6vw,26px);font-weight:700;line-height:1.3}
+body.fbOn #stage{padding-bottom:260px}
+</style>
+<div class="hud"><div class="wrap hudin">
+  <button class="x" id="gQuit" aria-label="Esci dalla tappa">✕</button>
+  <b id="gTitle"></b>
+  <span class="pill" id="gProg"></span>
+  <span class="pill clock" id="chrono" aria-label="Cronometro">00:00</span>
+</div></div>
+<div class="wrap pad" id="stage"></div>
+</section>
+
+<section id="result" hidden>
+<style>
+.res{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:center}
+@media(max-width:640px){.res{grid-template-columns:minmax(0,1fr)}}
+.seal{width:min(100%,270px);aspect-ratio:1;border-radius:50%;border:8px double var(--gd);background:var(--pn);display:grid;place-content:center;justify-items:center;gap:6px;margin:auto;box-shadow:6px 6px 0 var(--sh)}
+.big{font-family:Limelight,Georgia,serif;font-size:clamp(64px,15vw,96px);line-height:1;color:var(--rd)}
+.big small{font-size:.38em;color:var(--ink)}
+.seal .sv{width:36px;height:36px}
+#result h2{font-size:clamp(30px,6vw,44px)}
+.kv{display:flex;gap:10px 22px;flex-wrap:wrap;margin:14px 0;font-weight:700}
+.kv span{color:var(--mu);font-weight:400}
+.rmsg{margin:0;font-size:18px}
+.rmsg b{color:var(--rd)}
+.rev{margin-top:28px}.rev ul{padding-left:20px;margin:8px 0 0}.rev li{margin-bottom:8px}
+#conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#conf i{position:absolute;top:-24px;width:10px;height:16px;animation:fall 2.6s ease-in forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+</style>
+<div class="wrap pad">
+  <div class="res">
+    <div class="seal"><div class="big" id="rNote"></div><div id="rStars"></div></div>
+    <div>
+      <p class="crumb" id="rStep"></p>
+      <h2 id="rHead"></h2>
+      <div class="kv"><div><span>Tempo </span><b id="rTime"></b></div><div id="rSum"></div></div>
+      <p class="rmsg" id="rMsg"></p>
+      <div class="acts">
+        <button class="btn" id="rNext">Tappa successiva</button>
+        <button class="btn ghost" id="rAgain">Rigioca</button>
+        <button class="btn ghost" id="rHome">Mappa delle missioni</button>
+      </div>
+    </div>
+  </div>
+  <div class="rev card" id="rRevBox"><h3 id="rRevH">Da ricordare</h3><ul id="rRev"></ul></div>
+</div>
+<div id="conf"></div>
+</section>
+
+<section id="bul" hidden>
+<style>
+.bul{background:light-dark(#fffaf0,#221a13);border:6px double var(--ink);padding:clamp(16px,4vw,32px);max-width:680px;margin:0 auto}
+.bul h2{font-size:clamp(28px,5.5vw,40px);text-align:center}
+.who{text-align:center;color:var(--mu);margin:8px 0 18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--ln);align-items:center}
+.row .n{font-family:Limelight,Georgia,serif;font-size:26px;color:var(--rd)}
+.row small{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;color:var(--mu)}
+.moy{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:16px;font-weight:700;font-size:20px}
+.moy b{font-family:Limelight,Georgia,serif;font-size:44px;color:var(--rd);font-weight:400}
+.appr{font-style:italic;border-left:4px solid var(--gd);padding-left:12px;margin:14px 0 20px}
+.sign{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.sign p{margin:0;color:var(--mu)}
+.stamp{transform:rotate(-10deg);border:4px solid var(--rd);color:var(--rd);border-radius:10px;padding:6px 12px;font-family:Limelight,Georgia,serif;font-size:18px;line-height:1.15;text-align:center}
+.stamp.no{border-color:var(--mu);color:var(--mu)}
+</style>
+<div class="wrap pad">
+  <div class="bul">
+    <h2>Pagella dell'Agenzia del Tempo</h2>
+    <p class="who">Agente: <b id="bulName"></b> · Storia · Seconda guerra mondiale (1939-1945)</p>
+    <div id="bulRows"></div>
+    <div class="moy">Media generale <b id="bulAvg"></b></div>
+    <p class="appr" id="bulAppr"></p>
+    <div class="sign"><p>Il direttore dell'Agenzia del Tempo</p><div class="stamp" id="bulStamp"></div></div>
+  </div>
+  <div class="acts" style="justify-content:center"><button class="btn" id="bulHome">Torna alla mappa</button></div>
+</div>
+</section>
+</main>
+
+<style>
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--pn);border-top:6px solid var(--ok);box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:16px max(16px,4vw) max(18px,env(safe-area-inset-bottom));animation:up .25s ease-out}
+.fb.bad{border-top-color:var(--rd)}
+.fbin{max-width:900px;margin:0 auto;display:grid;gap:8px;justify-items:start}
+.fbt{font-family:Limelight,Georgia,serif;font-size:24px;margin:0;color:var(--ok);line-height:1.1}.fb.bad .fbt{color:var(--rd)}
+.fb p{margin:0}.fb small{color:var(--mu)}
+@keyframes up{from{transform:translateY(100%)}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:40;width:max-content;max-width:calc(100% - 32px);transition:transform .25s;font-weight:700}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div id="fb" class="fb" hidden role="status"><div class="fbin">
+  <p class="fbt" id="fbT"></p><p id="fbE"></p>
+  <button class="btn" id="fbN">Avanti →</button>
+  <small>Cronometro in pausa durante la correzione</small>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const fr=n=>String(n).replace('.',',');
+const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+
+const ICP='<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg>';
+const ICM='<svg viewBox="0 0 24 24" class="ic"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>';
+const ICD='<svg viewBox="0 0 24 24" class="ic"><path d="M8 3h8v9H8z" opacity=".55"/><path d="M3 11h18v10H3zM7 14v1.6h10V14z" fill-rule="evenodd"/></svg>';
+const ICT='<svg viewBox="0 0 24 24" class="ic"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zm11 4.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2"/></svg>';
+const LOCK='<svg viewBox="0 0 24 24" class="ic" aria-label="Bloccata"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="11" rx="2.5"/></svg>';
+const SON='<svg viewBox="0 0 24 24" class="ic"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const SOFF='<svg viewBox="0 0 24 24" class="ic"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const STAR=f=>`<svg viewBox="0 0 24 24" class="sv${f?' on':''}" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.2 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>`;
+const starsSvg=n=>`<span class="stars" aria-label="${n} stell${n===1?'a':'e'} su 3">${[0,1,2].map(i=>STAR(i<n)).join('')}</span>`;
+const pl=(n,s,p)=>n===1?s:p;
+
+const LV=[
+{id:1,y:"1939",t:"La guerra lampo",g:"Quiz · 7 domande",k:"quiz",tg:70,
+ b:[["1° settembre 1939","La Germania nazista invade la Polonia. Il 3 settembre Francia e Regno Unito le dichiarano guerra: è l'inizio della Seconda guerra mondiale."],
+    ["La Blitzkrieg","«Guerra lampo»: carri armati e aviazione avanzano in fretta. In poche settimane cadono Polonia, Danimarca, Norvegia, Paesi Bassi, Belgio e Francia."],
+    ["Il patto Molotov-Ribbentrop","Nell'agosto 1939 Germania e URSS firmano un patto di non aggressione con un protocollo segreto: si spartiscono la Polonia e l'Europa orientale."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:2,y:"1940",t:"I protagonistes",g:"Memory · 6 coppie",k:"mem",tg:60,
+ b:[["Gli Alleati","Regno Unito (Churchill), Stati Uniti (Roosevelt), URSS (Stalin) e, dopo il 1943, la Francia libera di De Gaulle."],
+    ["L'Asse","Germania nazista (Hitler), Italia fascista (Mussolini) e Giappone: un'alleanza militare contro le potenze democratiche."],
+    ["Guerra totale","Dal 1941 il conflitto coinvolge i civili di tutto il mondo: bombardamenti, deportazioni, razionamenti."]],
+ r:"Gira le carte due alla volta per abbinare ogni capo al suo paese. Ogni errore abbassa il voto."},
+{id:3,y:"1941–43",t:"Guerra mondiale",g:"Smistamento · 13 carte",k:"tri",tg:65,
+ b:[["Vittoria dell'Asse","Tra il 1939 e il 1942 Germania, Italia e Giappone conquistano grandi territori: gran parte dell'Europa, il Nord Africa, il Sud-est asiatico."],
+    ["La svolta del 1942","Midway, El Alamein e Stalingrado: in pochi mesi l'Asse perde l'iniziativa e gli Alleati riconquistano i territori perduti."],
+    ["Gli Stati Uniti in guerra","Il 7 dicembre 1941 il Giappone attacca la flotta americana a Pearl Harbor: il giorno dopo gli USA entrano in guerra."]],
+ r:"Compare una carta: mettila nella casella giusta. Leggi bene la correzione, ti aiuterà dopo."},
+{id:4,y:"1943",t:"Le parole in codice",g:"Anagrammi · 5 parole",k:"ana",tg:100,
+ b:[["Parole chiave","Per capire la guerra bisogna conoscerne il vocabolario: armistizio, Resistenza, Shoah…"],
+    ["La decodifica","Compare una definizione: rimetti in ordine le lettere mescolate."],
+    ["Gli indizi","Bloccato? Un indizio mette una lettera al posto giusto, ma costa punti."]],
+ r:"Tocca le lettere nell'ordine giusto per formare la parola. Tocca una lettera già piazzata per toglierla."},
+{id:5,y:"1944–45",t:"Verso la fine",g:"Linea del tempo · 9 eventi",k:"frise",tg:60,
+ b:[["1943: l'anno della svolta","Caduta del fascismo (25 luglio), armistizio (8 settembre), sbarco in Sicilia: l'Italia cambia schieramento."],
+    ["1944: la liberazione","Sbarco in Normandia (6 giugno), liberazione di Roma e poi di Parigi: gli Alleati riaprono il fronte occidentale."],
+    ["1945: la fine","Insurrezione del 25 aprile, resa della Germania (8 maggio), bombe atomiche su Hiroshima e Nagasaki, resa del Giappone (2 settembre)."]],
+ r:"Tocca gli eventi dal più antico al più recente. Ogni errore di cronologia ti costa punti."},
+{id:6,y:"1945",t:"Prova finale",g:"Vero o falso lampo · 10 domande",k:"vf",tg:40,
+ b:[["Tutto il fascicolo","1939-1945: inizio del conflitto, Asse e Alleati, battaglie decisive, Resistenza, Shoah e fine della guerra."],
+    ["Otto secondi","Per ogni affermazione hai 8 secondi per rispondere Vero o Falso. Altrimenti conta come errore."],
+    ["La pagella","Completa questa prova per finire la tua pagella da agente."]],
+ r:"Leggi l'affermazione e rispondi prima che la barra del tempo si svuoti."}];
+
+const QZ=[
+["Quando la Germania invade la Polonia?",["Il 1° settembre 1939","Il 10 giugno 1940","Il 7 dicembre 1941","L'8 settembre 1943"],"Il 1° settembre 1939 i tedeschi attraversano il confine polacco. Il 3 settembre Francia e Regno Unito dichiarano guerra alla Germania: è l'inizio della Seconda guerra mondiale."],
+["Come viene chiamata la «guerra lampo» tedesca?",["Blitzkrieg","Anschluss","Barbarossa","D-day"],"Blitzkrieg significa «guerra lampo»: carri armati e aviazione avanzano insieme, velocissimi. In sei settimane cade la Francia (giugno 1940)."],
+["Cosa prévoit il patto Molotov-Ribbentrop dell'agosto 1939?",["Un patto di non aggressione tra Germania e URSS, con la spartizione segreta della Polonia","Un'alleanza militare tra Francia e Germania","L'ingresso dell'Italia in guerra","La resa del Giappone"],"Firmato da Molotov e Ribbentrop, il patto nasconde un protocollo segreto: Germania e URSS si spartiscono la Polonia e l'Europa orientale."],
+["Quando entra in guerra l'Italia?",["Il 10 giugno 1940","Il 1° settembre 1939","L'8 settembre 1943","Il 25 aprile 1945"],"Il 10 giugno 1940 Mussolini dichiara guerra a Francia e Regno Unito, convinto che la guerra stia per finire."],
+["Cosa succede il 7 dicembre 1941?",["Il Giappone attacca Pearl Harbor","La Germania invade l'URSS","Sbarcano gli Alleati in Sicilia"," cade il fascismo in Italia"],"L'aviazione giapponese colpisce la flotta americana nelle Hawaii. Il giorno dopo gli Stati Uniti entrano in guerra: il conflitto diventa mondiale."],
+["Quale battaglia dell'inverno 1942-43 segna la svolta sul fronte orientale?",["Stalingrado","El Alamein","Midway","Kursk"],"A Stalingrado l'esercito tedesco, circondato, si arrende nel febbraio 1943: da allora l'Armata Rossa avanza verso ovest."],
+["Chi diventa primo ministro britannico nel maggio 1940?",["Winston Churchill","Neville Chamberlain","Clement Attlee","Franklin D. Roosevelt"],"Churchill guida il Regno Unito durante la Battaglia d'Inghilterra e i bombardamenti tedeschi, con la promessa di «sangue, fatica, lacrime e sudore»."]];
+
+const MEM=[
+["Winston Churchill","Regno Unito","Primo ministro dal maggio 1940: guida la resistenza britannica contro la Germania nazista."],
+["Franklin D. Roosevelt","Stati Uniti","Presidente americano: dopo Pearl Harbor guida gli USA nella guerra contro l'Asse."],
+["Adolf Hitler","Germania nazista","Führer della Germania dal 1933: è il principale responsabile dell'avvio della guerra in Europa."],
+["Benito Mussolini","Italia fascista","Duce d'Italia: porta il paese in guerra il 10 giugno 1940 a fianco della Germania."],
+["Iosif Stalin","URSS","Guida l'Unione Sovietica; nel giugno 1941 Hitler la invade con l'operazione Barbarossa."],
+["Charles de Gaulle","Francia libera","Dopo la caduta della Francia nel 1940, guida dalla Gran Bretagna la Resistenza e la «Francia libera»."]];
+
+const TRI=[
+["La Germania invade l'URSS con l'operazione Barbarossa (giugno 1941)","T","È l'inizio della guerra sul fronte orientale: i tedeschi avanzano fino a Mosca e Stalingrado."],
+["Il Giappone attacca Pearl Harbor (7 dicembre 1941)","T","Gli USA perdono navi e aerei, ma il giorno dopo entrano in guerra contro il Giappone."],
+["Caduta di Singapore in mano ai giapponesi (febbraio 1942)","T","I britannici perdono una piazzaforte chiave in Asia: il Giappone controlla il Sud-est asiatico."],
+["I tedeschi conquistano Creta (maggio 1941)","T","La prima grande invasione aerea della storia: i paracadutisti conquistano l'isola greca."],
+["L'Italia conquista la Libia e avanza in Egitto (1940-41)","T","LAfrika Korps di Rommel sembra inarrestabile nel Nord Africa, finché non arriva El Alamein."],
+["Battaglia d'Inghilterra: la RAF respinge la Luftwaffe (estate 1940)","D","Hitler rinuncia all'invasione della Gran Bretagna: è la prima sconfitta della Germania."],
+["Battaglia di Midway: gli USA affondano 4 portaerei giapponesi (giugno 1942)","D","Svolta nel Pacifico: il Giappone perde la sua superiorità navale."],
+["Seconda battaglia di El Alamein (ottobre-novembre 1942)","D","Montgomery batte Rommel in Egitto: gli Alleati riconquistano il Nord Africa."],
+["Resa tedesca a Stalingrado (febbraio 1943)","D","La sesta armata tedesca si arrende: è la svolta decisivo sul fronte orientale."],
+["Battaglia di Kursk, il più grande scontro di carri armati (luglio 1943)","D","L'ultima offensiva tedesca in Russia fallisce: l'Armata Rossa avanza fino a Berlino."],
+["Sbarco anglo-americano in Sicilia (10 luglio 1943)","D","Apre la campagna d'Italia: il 25 luglio il Gran Consiglio sfiducia Mussolini."],
+["Resa dell'Asse in Tunisia (maggio 1943)","D","Con il Nord Africa perduto, la Sicilia è esposta allo sbarco alleato."],
+["L'Italia firma l'armistizio con gli Alleati (8 settembre 1943)","D","Ma i tedeschi occupano il Nord Italia e liberano Mussolini: inizia la guerra civile e la Resistenza."]];
+
+const ANA=[
+["ARMISTIZIO","Accordo che sospende i combattimenti: l'Italia lo firma con gli Alleati l'8 settembre 1943."],
+["RESISTENZA","Il movimento di opposizione al nazifascismo in Italia e nell'Europa occupata."],
+["PARTIGIANO","Il combattente della Resistenza, nelle città e sulle montagne."],
+["SHOAH","La persecuzione e lo sterminio di sei milioni di ebrei da parte del nazismo."],
+["NORIMBERGA","La città tedesca dove nel 1945-46 si tiene il processo ai capi nazisti."]];
+
+const FR=[
+["10 lug. 1943","Sbarco alleato in Sicilia"],
+["25 lug. 1943","Caduta del fascismo: Mussolini arrestato"],
+["8 sett. 1943","Armistizio italiano con gli Alleati"],
+["4 giu. 1944","Liberazione di Roma"],
+["6 giu. 1944","Sbarco in Normandia (D-Day)"],
+["25 apr. 1945","Insurrezione generale e liberazione del Nord Italia"],
+["8 mag. 1945","Resa della Germania: fine della guerra in Europa"],
+["6 ago. 1945","Bomba atomica su Hiroshima"],
+["2 set. 1945","Resa del Giappone: fine della Seconda guerra mondiale"]];
+
+const VF=[
+["La Seconda guerra mondiale comienza in Europa con l'invasione della Polonia da parte della Germania.",true,"Il 1° settembre 1939; il 3 settembre Francia e Regno Unito dichiarano guerra alla Germania."],
+["Il patto Molotov-Ribbentrop è un accordo tra Germania e URSS.",true,"Firmato nell'agosto 1939, con un protocollo segreto sulla spartizione della Polonia."],
+["L'Italia entra in guerra nel giugno 1940 a fianco della Germania.",true,"Il 10 giugno 1940 Mussolini dichiara guerra a Francia e Regno Unito."],
+["Pearl Harbor è un porto militare giapponese attaccato dagli Stati Uniti.",false,"È un porto delle Hawaii attaccato dal Giappone il 7 dicembre 1941: gli USA entrano in guerra il giorno dopo."],
+["La battaglia di Stalingrado finisce con la resa tedesca nel febbraio 1943.",true,"È la svolta decisiva sul fronte orientale."],
+["Il D-Day è lo sbarco alleato in Sicilia del 6 giugno 1944.",false,"Lo sbarco in Sicilia è del 10 luglio 1943: il D-Day (6 giugno 1944) è lo sbarco in Normandia, che apre il fronte occidentale."],
+["L'8 settembre 1943 l'Italia firma l'armistizio con gli Alleati.",true,"Ma i tedeschi occupano il Nord, liberano Mussolini e nasce la Repubblica di Salò."],
+["La Resistenza italiana combatte l'occupazione nazista e i fascisti di Salò.",true,"Dal 1943 al 1945, nelle città e nelle montagne; il 25 aprile 1945 è la Liberazione."],
+["Hiroshima e Nagasaki vengono colpite da bombe atomiche nell'agosto 1945.",true,"Il 6 e il 9 agosto 1945; il Giappone si arrende il 2 settembre."],
+["Il processo di Norimberga (1945-46) assolve i capi nazisti.",false,"Al contrario: li giudica e li condanna per crimini di guerra e contro l'umanità. Nasce il diritto internazionale dei diritti umani."],
+["La Germania invade l'URSS nel giugno 1941 con l'operazione Barbarossa.",true,"Sul fronte orientale muoiono milioni di soldati e civili."],
+["In Italia le leggi razziali del 1938 colpiscono gli ebrei già prima della guerra.",true,"Con la Repubblica di Salò la persecuzione si estende alla deportazione nei campi di sterminio."],
+["Il 25 aprile 1945 in Italia si celebra la festa della Liberazione.",true,"L'insurrezione generale dei partigiani libera le città del Nord."],
+["La guerra in Europa finisce prima di quella contro il Giappone.",true,"Resa tedesca l'8 maggio 1945; resa giapponese il 2 settembre 1945."],
+["La Germania vince la guerra nel 1945.",false,"Si arrende l'8 maggio 1945; il Giappone si arrende il 2 settembre 1945. La Seconda guerra mondiale fa circa 70 milioni di vittime."],
+["La Shoah è lo sterminio di sei milioni di ebrei da parte del nazismo.",true,"Nei campi di concentramento e di sterminio muoiono anche rom, disabili, omosessuali e oppositori politici."]];
+
+const KEY='missione1945-v1';
+let S={name:'',best:{},all:false,snd:true};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const passed=i=>((S.best[i]&&S.best[i].note)??-1)>=6;
+const isOpen=i=>i===1||S.all||passed(i-1);
+
+let AC=null;
+function beep(ok){
+  if(!S.snd)return;
+  try{
+    AC=AC||new (window.AudioContext||window.webkitAudioContext)();
+    const notes=ok?[660,880]:[220,165];
+    notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.09;
+      o.type=ok?'triangle':'square';o.frequency.value=f;g.gain.setValueAtTime(ok?.12:.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.18);
+      o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+.2)});
+  }catch(e){}
+}
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2800)}
+
+function go(id){
+  for(const s of document.querySelectorAll('main > section'))s.hidden=s.id!==id;
+  if(id!=='game')hideFb();
+  window.scrollTo(0,0);
+}
+
+/* cronometro */
+const T={acc:0,start:0,run:false,id:0};
+const tEl=()=>(T.acc+(T.run?performance.now()-T.start:0))/1000;
+function tick(){$('#chrono').textContent=fmt(tEl());if(G&&G.onTick)G.onTick()}
+function tStart(){T.acc=0;T.start=performance.now();T.run=true;clearInterval(T.id);T.id=setInterval(tick,100);tick()}
+function tPause(){if(T.run){T.acc+=performance.now()-T.start;T.run=false}}
+function tResume(){if(!T.run){T.start=performance.now();T.run=true}}
+function tStop(){tPause();clearInterval(T.id);return T.acc/1000}
+
+/* home */
+function renderHome(){
+  const stars=LV.reduce((s,l)=>s+((S.best[l.id]&&S.best[l.id].stars)||0),0);
+  const done=LV.filter(l=>passed(l.id)).length;
+  const notes=LV.map(l=>S.best[l.id]&&S.best[l.id].note).filter(n=>n!=null);
+  const avg=notes.length?Math.round(notes.reduce((a,b)=>a+b,0)/notes.length*10)/10:null;
+  $('#sStars').textContent=stars;$('#sDone').textContent=done;$('#sAvg').textContent=avg==null?'–':fr(avg);
+  $('#starTot').textContent='★ '+stars+'/18';
+  const curId=(LV.find(l=>isOpen(l.id)&&!passed(l.id))||{}).id;
+  $('#route').innerHTML=LV.map(l=>{
+    const b=S.best[l.id],o=isOpen(l.id),st=passed(l.id)?'done':o?'open':'lock';
+    const right=o?(b?starsSvg(b.stars)+`<em>${fr(b.note)}/10</em>`:'<em class="new">Da giocare</em>'):LOCK;
+    return `<li class="st ${st}${l.id===curId?' cur':''}"><span class="med">${l.y}</span><button class="node" data-id="${l.id}"${o?'':' aria-disabled="true"'}><span class="nt"><b>Tappa ${l.id} · ${l.t}</b><small>${l.g}</small></span><span class="nr">${right}</span></button></li>`;
+  }).join('');
+  $('#allBtn').textContent=S.all?'Torna alla progressione normale':'Sblocca tutte le tappe';
+  $('#sndBtn').innerHTML=S.snd?SON:SOFF;$('#sndBtn').setAttribute('aria-pressed',String(S.snd));
+  $('#sndBtn').setAttribute('aria-label',S.snd?'Audio attivo':'Audio disattivato');
+}
+
+/* scheda prima del gioco */
+let cur=LV[0],G=null;
+function brief(id){
+  cur=LV[id-1];
+  $('#bStep').textContent=`Tappa ${id} di 6 · ${cur.y}`;
+  $('#bTitle').textContent=cur.t;$('#bGame').textContent=cur.g;
+  $('#bBlocks').innerHTML=cur.b.map(x=>`<div class="blk"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
+  $('#bRules').textContent=cur.r;
+  const b=S.best[id];
+  $('#bRec').textContent=b?`Il tuo record: ${fr(b.note)}/10 in ${fmt(b.time)}`:'Ancora nessun record in questa tappa.';
+  go('brief');
+}
+function play(){
+  if(G)G.dead=true;
+  G={ok:0,err:0,n:0,miss:[],onTick:null,dead:false,summary:'',review:'',revH:'Da rivedere'};
+  $('#gTitle').textContent=`Tappa ${cur.id} · ${cur.t}`;
+  go('game');tStart();GAMES[cur.k]();
+}
+const prog=t=>{$('#gProg').textContent=t};
+const stage=()=>$('#stage');
+
+function fb(ok,title,txt,next){
+  beep(ok);
+  const f=$('#fb');f.className='fb '+(ok?'good':'bad');
+  $('#fbT').textContent=title;$('#fbE').textContent=txt;
+  f.hidden=false;document.body.classList.add('fbOn');
+  const b=$('#fbN');b.onclick=()=>{hideFb();if(!G.dead)next()};
+  b.focus({preventScroll:true});
+}
+function hideFb(){$('#fb').hidden=true;document.body.classList.remove('fbOn')}
+
+/* gioco 1: quiz */
+function gQuiz(){
+  const qs=shuffle(QZ.slice());G.n=qs.length;let i=0;
+  const show=()=>{
+    const q=qs[i],op=shuffle(q[1].map((t,j)=>({t,c:j===0})));
+    prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+    stage().innerHTML=`<div class="card"><p class="qn">Domanda ${i+1} di ${G.n}</p><h3 class="q">${q[0]}</h3></div><div class="opts">${op.map((o,j)=>`<button class="opt" data-j="${j}">${o.t}</button>`).join('')}</div>`;
+    const bs=[...stage().querySelectorAll('.opt')];
+    bs.forEach(b=>b.onclick=()=>{
+      tPause();const o=op[+b.dataset.j];
+      bs.forEach((x,k)=>{x.disabled=true;if(op[k].c)x.classList.add('right')});
+      if(o.c)G.ok++;else{b.classList.add('wrong');G.miss.push(`<li><b>${q[0]}</b> → ${q[1][0]}</li>`)}
+      prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+      fb(o.c,o.c?'Risposta giusta!':'Sbagliato…',q[2],()=>{i++;if(i<G.n){tResume();show()}else{
+        G.summary=`${G.ok} / ${G.n} risposte giuste`;G.review=G.miss.join('');finish(G.ok/G.n)}});
+    });
+  };
+  show();
+}
+
+/* gioco 2: memory */
+function gMem(){
+  G.n=MEM.length;let fl=[],lock=false,found=0;
+  const cards=shuffle(MEM.flatMap((p,k)=>[{k,t:p[0],s:'p'},{k,t:p[1],s:'c'}]));
+  prog(`0/${G.n} coppie`);
+  stage().innerHTML=`<p class="hint">Gira due carte: un protagonista e il suo paese. Trova le ${G.n} coppie!</p><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}, coperta"><span class="in"><span class="bk">1945</span><span class="fc ${c.s}">${c.s==='p'?ICP:ICM}<span>${c.t}</span></span></span></button>`).join('')}</div><div class="fact" id="fact" aria-live="polite">Ogni coppia trovata svela un'informazione del fascicolo segreto.</div>`;
+  const els=[...stage().querySelectorAll('.mc')];
+  const hide=i=>{els[i].classList.remove('on');els[i].setAttribute('aria-label',`Carta ${i+1}, coperta`)};
+  els.forEach(el=>el.onclick=()=>{
+    const i=+el.dataset.i;if(lock||el.classList.contains('on'))return;
+    el.classList.add('on');el.setAttribute('aria-label',cards[i].t);fl.push(i);
+    if(fl.length<2)return;
+    const [a,b]=fl;fl=[];
+    if(cards[a].k===cards[b].k){
+      found++;G.ok=found;els[a].classList.add('ok');els[b].classList.add('ok');beep(true);
+      const p=MEM[cards[a].k];$('#fact').innerHTML=`<b>${p[0]} · ${p[1]}</b><br>${p[2]}`;
+      prog(`${found}/${G.n} coppie · ${G.err} err.`);
+      if(found===G.n){tPause();
+        G.summary=`${G.n} coppie · ${G.err} ${pl(G.err,'errore','errori')}`;G.revH='Il fascicolo dei protagonistes';
+        G.review=MEM.map(p=>`<li><b>${p[0]} – ${p[1]}</b>: ${p[2]}</li>`).join('');
+        setTimeout(()=>finish(Math.max(0,1-G.err/(2*G.n))),800)}
+    }else{
+      G.err++;lock=true;beep(false);prog(`${found}/${G.n} coppie · ${G.err} err.`);
+      setTimeout(()=>{hide(a);hide(b);lock=false},950);
+    }
+  });
+}
+
+/* gioco 3: smistamento */
+function gTri(){
+  const cs=shuffle(TRI.slice());G.n=cs.length;let i=0;
+  const lab=v=>v==='D'?"Vittoria degli Alleati":"Vittoria dell'Asse";
+  const show=()=>{
+    const c=cs[i];prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+    stage().innerHTML=`<p class="qn">Carta ${i+1} di ${G.n}</p><div class="card tcard">${c[0]}</div><div class="bins"><button class="bin d" data-v="D">${ICD}<span>Vittoria degli Alleati</span></button><button class="bin t" data-v="T">${ICT}<span>Vittoria dell'Asse</span></button></div>`;
+    const bs=[...stage().querySelectorAll('.bin')];
+    bs.forEach(b=>b.onclick=()=>{
+      tPause();const ok=b.dataset.v===c[1];
+      bs.forEach(x=>{x.disabled=true;if(x.dataset.v===c[1])x.classList.add('right')});
+      if(ok)G.ok++;else{b.classList.add('wrong');G.miss.push(`<li><b>${c[0]}</b> → ${lab(c[1])}. ${c[2]}</li>`)}
+      prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+      fb(ok,ok?'Smistata bene!':'Casella sbagliata: '+lab(c[1]),c[2],()=>{i++;if(i<G.n){tResume();show()}else{
+        G.summary=`${G.ok} / ${G.n} carte smistate bene`;G.review=G.miss.join('');finish(G.ok/G.n)}});
+    });
+  };
+  show();
+}
+
+/* gioco 4: anagrammi */
+function gAna(){
+  G.n=ANA.length;let i=0,score=0,solved=0,hints=0;
+  const next=()=>{i++;if(i<G.n){tResume();show()}else{
+    G.summary=`${solved} / ${G.n} parole trovate · ${hints} ${pl(hints,'indizio','indizi')}`;G.revH='Il vocabolario da ricordare';
+    G.review=ANA.map(w=>`<li><b>${w[0]}</b>: ${w[1]}</li>`).join('');finish(score/G.n)}};
+  const show=()=>{
+    const w=ANA[i][0],def=ANA[i][1];let tiles;
+    do{tiles=shuffle([...w]).map(ch=>({ch,u:false}))}while(tiles.map(t=>t.ch).join('')===w);
+    let slots=Array(w.length).fill(null),L=0,err=0,h=0,msg='';
+    const reset=()=>{tiles.forEach(t=>t.u=false);slots=Array(w.length).fill(null);
+      for(let p=0;p<L;p++){const k=tiles.findIndex(t=>!t.u&&t.ch===w[p]);tiles[k].u=true;slots[p]=k}};
+    const draw=shake=>{
+      prog(`Parola ${i+1}/${G.n}`);
+      stage().innerHTML=`<p class="qn">Parola ${i+1} di ${G.n} · ${w.length} lettere</p><div class="card def">${def}</div><div class="slots${shake?' shake':''}">${slots.map((s,p)=>`<button class="slot${p<L?' lk':s!=null?' f':''}" data-p="${p}"${s==null||p<L?' disabled':''} aria-label="Casella ${p+1}">${s==null?'':tiles[s].ch}</button>`).join('')}</div><div class="tiles">${tiles.map((t,k)=>`<button class="tile" data-k="${k}"${t.u?' disabled':''}>${t.ch}</button>`).join('')}</div><p class="msg" aria-live="polite">${msg}</p><div class="acts"><button class="btn ghost" id="aClr">Cancella</button><button class="btn ghost" id="aHint">Indizio (costa punti)</button><button class="btn ghost" id="aSkip">Salta</button></div>`;
+      stage().querySelectorAll('.tile').forEach(b=>b.onclick=()=>{
+        const k=+b.dataset.k,p=slots.indexOf(null);if(p<0)return;
+        tiles[k].u=true;slots[p]=k;msg='';
+        if(slots.every(s=>s!=null)){
+          const g=slots.map(s=>tiles[s].ch).join('');
+          if(g===w){tPause();solved++;score+=Math.max(0,1-.25*(err+h));draw();fb(true,'Parola decifrata: '+w,def,next);return}
+          err++;beep(false);msg='Non è la parola giusta. Tocca una lettera piazzata per toglierla.';draw(true);return;
+        }
+        draw();
+      });
+      stage().querySelectorAll('.slot').forEach(b=>b.onclick=()=>{
+        const p=+b.dataset.p;if(p<L||slots[p]==null)return;tiles[slots[p]].u=false;slots[p]=null;msg='';draw();
+      });
+      $('#aClr').onclick=()=>{msg='';reset();draw()};
+      $('#aHint').onclick=()=>{if(L>=w.length-1){msg='Niente più indizi: tocca a te!';draw();return}
+        L++;h++;hints++;msg='';reset();draw()};
+      $('#aSkip').onclick=()=>{tPause();fb(false,'La parola era: '+w,def,next)};
+    };
+    draw();
+  };
+  show();
+}
+
+/* gioco 5: linea del tempo */
+function gFrise(){
+  G.n=FR.length;let nx=0;const pool=shuffle(FR.map((e,i)=>i));let msg="Tocca l'evento più antico.";
+  const draw=()=>{
+    prog(`${nx}/${G.n} · ${G.err} err.`);
+    stage().innerHTML=`<p class="hint" id="fMsg" aria-live="polite">${msg}</p><div class="pool">${pool.filter(k=>k>=nx).map(k=>`<button class="ev" data-k="${k}">${FR[k][1]}</button>`).join('')}</div><h3 class="sub">La tua linea del tempo</h3><ol class="tl">${FR.slice(0,nx).map(e=>`<li><span class="dt">${e[0]}</span><span>${e[1]}</span></li>`).join('')||'<li class="empty">Ancora vuota…</li>'}</ol>`;
+    stage().querySelectorAll('.ev').forEach(b=>b.onclick=()=>{
+      const k=+b.dataset.k;
+      if(k===nx){nx++;G.ok=nx;beep(true);
+        if(nx===G.n){tPause();msg='Linea del tempo completata!';draw();
+          G.summary=`${G.err} ${pl(G.err,'errore','errori')} di cronologia`;G.revH='La cronologia da ricordare';
+          G.review=FR.map(e=>`<li><b>${e[0]}</b>: ${e[1]}</li>`).join('');
+          setTimeout(()=>finish(Math.max(0,1-G.err/G.n)),700);return}
+        msg='Ben fatto! Quale evento viene dopo?';draw();
+      }else{G.err++;beep(false);msg='Non ancora! Un altro evento è successo prima.';
+        $('#fMsg').textContent=msg;prog(`${nx}/${G.n} · ${G.err} err.`);
+        b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
+    });
+  };
+  draw();
+}
+
+/* gioco 6: vero o falso lampo */
+function gVF(){
+  const qs=shuffle(VF.slice()).slice(0,10),LIM=8;G.n=qs.length;let i=0;
+  const show=()=>{
+    const q=qs[i];prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+    stage().innerHTML=`<p class="qn">Affermazione ${i+1} di ${G.n} · 8 secondi</p><div class="tbar"><i id="tb"></i></div><div class="card vfq">${q[0]}</div><div class="bins"><button class="bin vt" data-v="1">Vero</button><button class="bin vf" data-v="0">Falso</button></div>`;
+    const bs=[...stage().querySelectorAll('.bin')],t0=tEl();let done=false;
+    const ans=v=>{
+      if(done)return;done=true;G.onTick=null;tPause();
+      const ok=v===q[1];
+      bs.forEach(x=>{x.disabled=true;if((x.dataset.v==='1')===q[1])x.classList.add('right');else if(v!==null&&(x.dataset.v==='1')===v)x.classList.add('wrong')});
+      if(ok)G.ok++;else G.miss.push(`<li><b>${q[0]}</b> → ${q[1]?'Vero':'Falso'}. ${q[2]}</li>`);
+      prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
+      fb(ok,v===null?'Tempo scaduto!':ok?'Esatto!':'Eh no!',`È ${q[1]?'VERO':'FALSO'}. ${q[2]}`,()=>{i++;if(i<G.n){tResume();show()}else{
+        G.summary=`${G.ok} / ${G.n} risposte giuste`;G.review=G.miss.join('');finish(G.ok/G.n)}});
+    };
+    bs.forEach(b=>b.onclick=()=>ans(b.dataset.v==='1'));
+    G.onTick=()=>{const left=LIM-(tEl()-t0),bar=$('#tb');if(bar)bar.style.width=Math.max(0,left/LIM*100)+'%';if(left<=0)ans(null)};
+  };
+  show();
+}
+
+const GAMES={quiz:gQuiz,mem:gMem,tri:gTri,ana:gAna,frise:gFrise,vf:gVF};
+
+/* fine tappa: voto su 10 */
+function finish(acc){
+  if(!G||G.dead)return;
+  G.onTick=null;G.dead=true;const t=tStop();hideFb();
+  const sp=t<=cur.tg?1:t>=2*cur.tg?0:(2*cur.tg-t)/cur.tg;
+  const note=Math.min(10,Math.round(acc*(8.5+1.5*sp)*2)/2);
+  const stars=note>=9?3:note>=7.5?2:note>=6?1:0;
+  const old=S.best[cur.id],wasOpen=cur.id<6&&isOpen(cur.id+1);
+  const rec=!old||note>old.note||(note===old.note&&t<old.time);
+  if(rec){S.best[cur.id]={note,stars,time:Math.round(t)};save()}
+  const unl=cur.id<6&&!wasOpen&&isOpen(cur.id+1);
+  const pass=note>=6;
+  $('#rStep').textContent=`Tappa ${cur.id} · ${cur.t}`;
+  $('#rHead').textContent=pass?(stars===3?'Missione perfetta!':'Tappa superata!'):'Quasi… riprova!';
+  $('#rNote').innerHTML=`${fr(note)}<small>/10</small>`;
+  $('#rStars').innerHTML=starsSvg(stars);
+  $('#rTime').textContent=fmt(t);
+  $('#rSum').textContent=G.summary;
+  const m=[];
+  if(rec&&old)m.push('<b>Nuovo record!</b>');
+  if(!rec)m.push(`Il tuo record resta ${fr(old.note)}/10.`);
+  if(unl)m.push(`<b>Tappa ${cur.id+1} sbloccata.</b>`);
+  if(!pass)m.push('Serve almeno 6 per sbloccare la tappa successiva. Rileggi la scheda e riprova!');
+  if(pass&&cur.id===6)m.push('La tua pagella è pronta.');
+  $('#rMsg').innerHTML=m.join(' ');
+  const nx=$('#rNext');
+  if(cur.id<6&&isOpen(cur.id+1)){nx.hidden=false;nx.textContent='Tappa successiva';nx.onclick=()=>brief(cur.id+1)}
+  else if(cur.id===6&&pass){nx.hidden=false;nx.textContent='Vedi la mia pagella';nx.onclick=renderBul}
+  else nx.hidden=true;
+  $('#rRevH').textContent=G.revH;$('#rRev').innerHTML=G.review;$('#rRevBox').hidden=!G.review;
+  renderHome();go('result');
+  if(stars===3)confetti();
+}
+function confetti(){
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+  const box=$('#conf'),cs=['#d4a33c','#b3261e','#12545a','#f3e7cc'];
+  box.innerHTML=Array.from({length:42},(_,i)=>`<i style="left:${Math.random()*100}%;background:${cs[i%4]};animation-delay:${(Math.random()*.7).toFixed(2)}s"></i>`).join('');
+  setTimeout(()=>{box.innerHTML=''},3600);
+}
+
+/* pagella */
+function renderBul(){
+  $('#bulName').textContent=S.name.trim()||'senza nome';
+  $('#bulRows').innerHTML=LV.map(l=>{const b=S.best[l.id];
+    return `<div class="row"><span><b>Tappa ${l.id}</b> · ${l.t}</span><span class="n">${b?fr(b.note)+'/10':'–'}</span><small>${b?starsSvg(b.stars)+' Miglior tempo '+fmt(b.time):'Non ancora giocata'}</small></div>`}).join('');
+  const notes=LV.map(l=>S.best[l.id]&&S.best[l.id].note).filter(n=>n!=null);
+  const avg=notes.length?Math.round(notes.reduce((a,b)=>a+b,0)/notes.length*10)/10:null;
+  $('#bulAvg').textContent=avg==null?'–':fr(avg)+'/10';
+  const all=LV.every(l=>passed(l.id)),n=notes.length;
+  $('#bulAppr').textContent=avg==null?'Nessuna tappa giocata finora. La missione ti aspetta, agente!'
+    :!all?`${n} ${pl(n,'tappa giocata','tappe giocate')} su 6. Continua la missione per completare la pagella.`
+    :avg>=9?'Ottimo lavoro! Conosci la Seconda guerra mondiale come un vero storico.'
+    :avg>=7.5?'Molto bene. Qualche dettaglio da ripassare e sarà perfetto.'
+    :'Missione compiuta! Rigioca le tappe più deboli per guadagnare stelle.';
+  const sp=$('#bulStamp');sp.className='stamp'+(all?'':' no');sp.innerHTML=all?'Missione<br>compiuta':'Missione<br>in corso';
+  go('bul');
+}
+
+/* eventi */
+$('#route').addEventListener('click',e=>{
+  const b=e.target.closest('.node');if(!b)return;const id=+b.dataset.id;
+  if(!isOpen(id)){toast(`Ottieni almeno 6 nella tappa ${id-1} per aprire questa.`);return}
+  brief(id);
+});
+$('#homeBtn').onclick=()=>{if(G&&!G.dead){G.dead=true;G.onTick=null;tStop()}renderHome();go('home')};
+$('#gQuit').onclick=()=>{if(G){G.dead=true;G.onTick=null}tStop();renderHome();go('home')};
+$('#bGo').onclick=play;
+$('#bBack').onclick=()=>go('home');
+$('#rAgain').onclick=play;
+$('#rHome').onclick=()=>go('home');
+$('#bulBtn').onclick=renderBul;
+$('#bulHome').onclick=()=>go('home');
+$('#agent').addEventListener('input',e=>{S.name=e.target.value.slice(0,20);save()});
+$('#sndBtn').onclick=()=>{S.snd=!S.snd;save();renderHome();if(S.snd)beep(true)};
+$('#allBtn').onclick=()=>{S.all=!S.all;save();renderHome();toast(S.all?'Tutte le tappe sono aperte.':'Progressione normale ripristinata.')};
+let rArm=0;
+$('#resetBtn').onclick=e=>{
+  const b=e.currentTarget;
+  if(Date.now()-rArm>4000){rArm=Date.now();b.textContent='Conferma: cancellare tutto?';setTimeout(()=>{b.textContent='Azzera tutto'},4000);return}
+  S.best={};S.all=false;S.name='';$('#agent').value='';save();renderHome();b.textContent='Azzera tutto';rArm=0;toast('Progressi cancellati.');
+};
+
+function boot(d){
+  try{const r=localStorage.getItem(KEY);if(r){const o=JSON.parse(r);if(o&&typeof o==='object')Object.assign(S,o)}}catch(e){}
+  if(d&&typeof d==='object'&&d.best)Object.assign(S,d);
+  if(!S.best||typeof S.best!=='object')S.best={};
+  if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(()=>S);
+  $('#agent').value=S.name||'';
+  renderHome();go('home');
+}
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
