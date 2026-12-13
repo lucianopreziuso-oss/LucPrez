@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Missione 1850</title>
-<meta name="claude:search" content="Gioco educativo in italiano sulla Rivoluzione industriale (1775-1914) per studenti Esabac B1/B2, basato sul tema 3 del manuale. Sei tappe da sbloccare: quiz sulle cause inglesi, memory degli inventori, smistamento campagna o città industriale, anagrammi, linea del tempo 1712-1848 e vero o falso lampo 1850-1914. Cronometro, voti su 10, stelle e pagella finale, in stile manifesto Art déco verde petrolio, oro e carta da pacchi. Simile a un gioco di ripasso di storia o a un escape game.">
+<meta name="claude:search" content="Gioco educativo in italiano sulla Rivoluzione industriale e la società che ne nasce (1775-1914) per studenti Esabac B1/B2, basato sul tema 3 del manuale. Dieci tappe da sbloccare: quiz sulle cause inglesi, quiz sulle macchine, smistamento campagna o città industriale, quiz su luddismo e sindacati, anagrammi, smistamento borghesi o proletari, quiz sull'espansione americana, quiz sulla guerra di secessione, quiz sull'imperialismo e vero o falso lampo finale. Cronometro, voti su 10, stelle e pagella finale, in stile manifesto Art déco verde petrolio, oro e carta da pacchi. Simile a un gioco di ripasso di storia o a un escape game.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Limelight&display=swap" rel="stylesheet">
@@ -39,7 +39,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 </style>
 <div class="bar"><div class="wrap">
   <button class="logo" id="homeBtn">Missione 1850</button>
-  <span class="pill" id="starTot">★ 0/18</span>
+  <span class="pill" id="starTot">★ 0/30</span>
   <button class="ib" id="sndBtn" aria-pressed="true" aria-label="Audio attivo"></button>
 </div></div>
 
@@ -83,7 +83,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
     <div class="htxt">
       <p class="kick">Agenzia del Tempo · fascicolo 1775-1914</p>
       <h1>Missione 1850</h1>
-      <p class="lead">Agente, sei finito nell'Inghilterra del 1760: la Rivoluzione industriale è appena cominciata. Macchine, fabbriche, città che esplodono. Sei tappe, un cronometro e un voto su 10 ogni volta.</p>
+      <p class="lead">Agente, sei finito nell'Inghilterra del 1760: la Rivoluzione industriale è appena cominciata. Macchine, fabbriche, città che esplodono, Stati Uniti e imperi coloniali. Dieci tappe, un cronometro e un voto su 10 ogni volta.</p>
       <label for="agent">Il tuo nome in codice</label>
       <input id="agent" maxlength="20" autocomplete="off" placeholder="Es.: Agente Giulia">
     </div>
@@ -114,12 +114,12 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 </header>
 <div class="wrap pad">
   <div class="stats">
-    <div class="stat"><b id="sStars">0</b><span>stelle su 18</span></div>
-    <div class="stat"><b id="sDone">0</b><span>tappe superate su 6</span></div>
+    <div class="stat"><b id="sStars">0</b><span id="sStarsLbl">stelle su 30</span></div>
+    <div class="stat"><b id="sDone">0</b><span id="sDoneLbl">tappe superate su 10</span></div>
     <div class="stat"><b id="sAvg">–</b><span>media generale /10</span></div>
   </div>
   <div class="homeh">
-    <h2>La tua missione in 6 tappe</h2>
+    <h2>La tua missione in 10 tappe</h2>
     <button class="btn ghost" id="bulBtn">Vedi la mia pagella</button>
   </div>
   <ol class="route" id="route"></ol>
@@ -133,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 </style>
 <footer class="foot"><div class="wrap">
   <h3>Spazio adulti</h3>
-  <p>Contenuti sulla Rivoluzione industriale e la società che ne nasce (1775-1914), pensati per studenti Esabac di livello B1/B2: cause inglesi, invenzioni, fabbrica e città, proletariato e borghesia, Stati Uniti e imperialismo. Il voto su 10 combina la precisione (fino a 8,5 punti) e la rapidità (fino a 1,5 punti). Serve almeno 6 per sbloccare la tappa successiva.</p>
+  <p>Contenuti sulla Rivoluzione industriale e la società che ne nasce (1775-1914), pensati per studenti Esabac di livello B1/B2: cause inglesi, invenzioni, fabbrica e città, luddismo e sindacati, società vittoriana, Stati Uniti (espansione e guerra di secessione) e imperialismo. Il voto su 10 combina la precisione (fino a 8,5 punti) e la rapidità (fino a 1,5 punti). Serve almeno 6 per sbloccare la tappa successiva.</p>
   <p>I progressi vengono salvati solo in questo browser.</p>
   <div class="acts">
     <button class="btn" id="allBtn">Sblocca tutte le tappe</button>
@@ -190,17 +190,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 .opt:disabled:not(.right):not(.wrong){opacity:.5}
 .right{background:var(--ok)!important;color:var(--on)!important;border-color:var(--ok)!important}
 .wrong{background:var(--rd)!important;color:var(--on)!important}
-.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-@media(max-width:520px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mc{position:relative;aspect-ratio:4/5;border:0;padding:0;background:none;perspective:700px}
-.in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
-.mc.on .in{transform:rotateY(180deg)}
-.bk,.fc{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-content:center;justify-items:center;gap:6px;padding:8px;text-align:center}
-.bk{background:repeating-linear-gradient(45deg,transparent 0 8px,rgba(212,163,60,.3) 8px 10px),var(--hd);color:var(--gd);font-family:Limelight,Georgia,serif;font-size:22px;border:3px solid var(--gd)}
-.fc{transform:rotateY(180deg);background:var(--pn);border:2px solid var(--ink);font-weight:700;font-size:15px;line-height:1.2}
-.fc .ic{width:26px;height:26px;color:var(--rd)}.fc.c .ic{color:var(--tl)}
-.mc.ok .fc{border:3px solid var(--ok);background:light-dark(#dcefe1,#173222)}
-.fact{margin-top:16px;padding:12px 16px;border-left:5px solid var(--gd);background:var(--pn);border-radius:0 12px 12px 0}
 .tcard{font-size:clamp(21px,5vw,28px);font-weight:700;text-align:center;min-height:150px;display:grid;place-items:center;line-height:1.25}
 .bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
 .bin{min-height:88px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center;align-content:center;gap:4px;font-weight:700;font-size:17px;padding:10px;box-shadow:3px 3px 0 var(--sh);line-height:1.2}
@@ -216,14 +205,6 @@ button{font:inherit;color:inherit;cursor:pointer}button:disabled{cursor:default}
 .tile{background:var(--gd);color:#1d1711;box-shadow:2px 2px 0 var(--sh)}.tile:disabled{opacity:.18;box-shadow:none}
 .msg{min-height:1.5em;color:var(--rd);font-weight:700;text-align:center;margin:12px 0 0}
 .shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.pool{display:grid;gap:8px}
-.ev{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:var(--pn);font-weight:700;box-shadow:3px 3px 0 var(--sh)}
-.sub{margin-top:24px}
-.tl{list-style:none;margin:8px 0 0;padding:0 0 0 18px;border-left:4px solid var(--gd);display:grid;gap:8px}
-.tl li{position:relative;display:grid;grid-template-columns:116px minmax(0,1fr);gap:10px;padding:8px 12px;background:var(--pn);border-radius:10px}
-.tl li::before{content:"";position:absolute;left:-28px;top:13px;width:16px;height:16px;border-radius:50%;background:var(--rd);border:3px solid var(--bg)}
-.dt{font-weight:700;color:var(--rd)}.tl .empty{display:block;color:var(--mu)}
-@media(max-width:420px){.tl li{grid-template-columns:minmax(0,1fr);gap:0}}
 .tbar{height:12px;border-radius:99px;background:var(--ln);overflow:hidden;margin-bottom:14px}
 .tbar i{display:block;height:100%;width:100%;background:var(--rd);transition:width .1s linear}
 .vfq{font-size:clamp(20px,4.6vw,26px);font-weight:700;line-height:1.3}
@@ -330,8 +311,6 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()
 const fr=n=>String(n).replace('.',',');
 const fmt=s=>{s=Math.floor(s);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 
-const ICP='<svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c0-4.6 3.8-7.4 8.5-7.4s8.5 2.8 8.5 7.4z"/></svg>';
-const ICM='<svg viewBox="0 0 24 24" class="ic"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2z"/></svg>';
 const ICD='<svg viewBox="0 0 24 24" class="ic"><path d="M8 3h8v9H8z" opacity=".55"/><path d="M3 11h18v10H3zM7 14v1.6h10V14z" fill-rule="evenodd"/></svg>';
 const ICT='<svg viewBox="0 0 24 24" class="ic"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12zm11 4.2a4.2 4.2 0 1 0 0-8.4 4.2 4.2 0 0 0 0 8.4z" fill-rule="evenodd"/><circle cx="12" cy="12" r="2"/></svg>';
 const LOCK='<svg viewBox="0 0 24 24" class="ic" aria-label="Bloccata"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="11" rx="2.5"/></svg>';
@@ -342,106 +321,159 @@ const starsSvg=n=>`<span class="stars" aria-label="${n} stell${n===1?'a':'e'} su
 const pl=(n,s,p)=>n===1?s:p;
 
 const LV=[
-{id:1,y:"1760",t:"Perché in Inghilterra?",g:"Quiz · 7 domande",k:"quiz",tg:70,
+{id:1,y:"1760",t:"Perché in Inghilterra?",g:"Quiz · 7 domande",k:"quiz",tg:70,q:0,
  b:[["Intorno al 1760","Nella seconda metà del Settecento, in Inghilterra, il modo di produrre cambia per sempre: macchine al posto del lavoro a mano, fabbriche al posto delle botteghe. È la Rivoluzione industriale."],
     ["Le precondizioni inglesi","Monarchia parlamentare stabile che tutela la proprietà, carbone e ferro nel sottosuolo, capitali dal commercio coloniale, agricoltura commerciale in espansione."],
     ["Le enclosures","I grandi proprietari recintano le terre comuni: la terra diventa capitale e chi ne è espulso diventa la futura classe operaia dell'industria."]],
  r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
-{id:2,y:"1769",t:"Gli inventori",g:"Memory · 6 coppie",k:"mem",tg:60,
- b:[["Le macchine del tessile","Spoletta volante (1733), Spinning Jenny (1764), water frame (1768), telaio meccanico (1785): il settore del cotone, l'«età del cotone», è il primo a meccanizzarsi."],
-    ["L'energia del vapore","Thomas Newcomen inventa la pompa a vapore per le miniere (1712); James Watt perfeziona la macchina a vapore e la brevetta nel 1769: ora può muovere telai e poi treni e navi."],
-    ["I trasporti","Nel 1807 la prima nave a vapore; nel 1825 la prima ferrovia pubblica, Liverpool-Manchester: merci e persone viaggiano veloci su lunghe distanze."]],
- r:"Gira le carte due alla volta per abbinare ogni inventore alla sua invenzione. Ogni errore abbassa il voto."},
-{id:3,y:"1800",t:"Fabbrica o campagna?",g:"Smistamento · 13 carte",k:"tri",tg:65,
+{id:2,y:"1769",t:"Le macchine della rivoluzione",g:"Quiz · 7 domande",k:"quiz",tg:70,q:1,
+ b:[["Il tessile guida","Spoletta volante (1733), Spinning Jenny (1764), water frame (1768), telaio meccanico (1785): il cotone è il primo settore a meccanizzarsi, l'«età del cotone»."],
+    ["L'energia del vapore","Newcomen inventa la pompa a vapore per le miniere (1712); Watt perfeziona e brevetta la macchina a vapore (1769): può muovere telai, poi treni e navi."],
+    ["I trasporti","Nave a vapore (1807) e prima ferrovia pubblica, Liverpool-Manchester (1825): merci e persone viaggiano veloci su lunghe distanze."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:3,y:"1800",t:"Fabbrica o campagna?",g:"Smistamento · 13 carte",k:"tri",tg:65,q:0,
  b:[["Prima dell'industria","Campagne, cottage, lavoro a domicilio, orari decisi dalle stagioni, mulini ad acqua lungo i fiumi, produzione per il mercato locale."],
-    ["La città industriale","Fabbriche alimentate a carbone ovunque, ciminiere, case in serie costruite in fretta, periferie malsane, orari di 12-16 ore anche per i bambini."],
-    ["L'urbanizzazione","Manchester passa da 35.000 abitanti nel 1801 a 353.000 nel 1841. I contadini espulsi dalle enclosures si riversano in città a cercare lavoro: nasce il proletariato urbano."]],
+    ["La città industriale","Fabbriche a carbone ovunque, ciminiere, case in serie costruite in fretta, periferie malsane, orari di 12-16 ore anche per i bambini."],
+    ["L'urbanizzazione","Manchester passa da 35.000 abitanti nel 1801 a 353.000 nel 1841. I contadini espulsi dalle enclosures si riversano in città: nasce il proletariato urbano."]],
  r:"Compare una carta: mettila nella casella giusta. Leggi bene la correzione, ti aiuterà dopo."},
-{id:4,y:"1825",t:"Le parole in codice",g:"Anagrammi · 5 parole",k:"ana",tg:100,
- b:[["Parole chiave","Per capire la società industriale bisogna conoscerne il vocabolario: fabbrica, borghesia, proletariato…"],
+{id:4,y:"1811",t:"Luddismo e primi sindacati",g:"Quiz · 6 domande",k:"quiz",tg:55,q:2,
+ b:[["La protesta contro le macchine","I luddisti (dal leggendario Ned Ludd) distruggono telai meccanici e attaccano le fabbriche: disoccupazione, salari bassi, condizioni precarie."],
+    ["La repressione","Il governo reagisce con leggi severe — pena di morte per chi distrugge le macchine — e l'esercito. Il movimento è soffocato entro il 1816."],
+    ["Le prime conquiste","Nel 1824 nascono i primi sindacati, ufficializzati nel 1868 come Trade Unions: la prima lotta per i diritti dei lavoratori."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:5,y:"1825",t:"Le parole in codice",g:"Anagrammi · 5 parole",k:"ana",tg:100,
+ b:[["Parole chiave","Per capire la società industriale bisogna conoscerne il vocabolario: fabbrica, borghesia, sindacato, luddismo, imperialismo."],
     ["La decodifica","Compare una definizione: rimetti in ordine le lettere mescolate."],
     ["Gli indizi","Bloccato? Un indizio mette una lettera al posto giusto, ma costa punti."]],
  r:"Tocca le lettere nell'ordine giusto per formare la parola. Tocca una lettera già piazzata per toglierla."},
-{id:5,y:"1712–48",t:"Dalle pompe alle ferrovie",g:"Linea del tempo · 9 eventi",k:"frise",tg:60,
- b:[["Dalla pompa alla locomotiva","Dalla pompa di Newcomen (1712) alla macchina di Watt (1769), fino alla prima ferrovia pubblica (1825): le macchine cambiano produzione e trasporti."],
-    ["Le prime leggi sociali","Nel 1833 il Factory Act limita il lavoro dei bambini in fabbrica; nel 1824 nascono i primi sindacati, le Trade Unions (ufficializzate nel 1868)."],
-    ["Le idee nuove","Nel 1848 Marx ed Engels pubblicano il Manifesto del Partito comunista: analisi della lotta di classe tra borghesia e proletariato."]],
- r:"Tocca gli eventi dal più antico al più recente. Ogni errore di cronologia ti costa punti."},
-{id:6,y:"1850–1914",t:"Prova finale",g:"Vero o falso lampo · 10 domande",k:"vf",tg:40,
- b:[["Tutto il fascicolo","Dalla Rivoluzione industriale all'imperialismo: Inghilterra vittoriana, Stati Uniti e guerra di secessione, positivismo, conferenza di Berlino, Marx."],
+{id:6,y:"1850",t:"Vittoriani: borghesi o proletari?",g:"Smistamento · 13 carte",k:"tri",tg:65,q:1,
+ b:[["La città si divide","I borghesi scelgono i quartieri eleganti a ovest, dove i venti non portano il fumo; i proletari finiscono nelle periferie malsane a est."],
+    ["Due vite, una città","Borghesi: cabaret, cinema, esposizioni universali, lusso. Proletari: case sovraffollate, 12-16 ore in fabbrica, lavoro minorile, epidemie."],
+    ["L'inquinamento","La «Grande puzza» di Londra (1858): il Tamigi è irrespirabile. In Inghilterra nasce la prima coscienza ecologica."]],
+ r:"Compare una carta: mettila nella casella giusta. Leggi bene la correzione, ti aiuterà dopo."},
+{id:7,y:"1783–48",t:"USA: l'espansione verso Ovest",g:"Quiz · 7 domande",k:"quiz",tg:70,q:3,
+ b:[["Indipendenza e doctrine Monroe","Le colonie inglesi in America ottengono l'indipendenza nel 1783. Nel 1825 la doctrine Monroe proclama il continente americano come sfera di influenza degli USA."],
+    ["Verso il Pacifico","Gli USA si espandono a ovest, oltre gli Appalachi, verso il Mississippi: trovano terre fertili e carbone. Il Texas entra nel 1845-48."],
+    ["La corsa all'oro","Nel 1848 si scopre l'oro in California: il continente si popola, la costa ovest diventa importante e i soldi dell'oro finanziano l'industria. L'industria si concentra nel Nord."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:8,y:"1861–65",t:"La guerra di secessione",g:"Quiz · 7 domande",k:"quiz",tg:70,q:4,
+ b:[["Due società, un paese","Il Nord è industriale e più popolato; il Sud è agricolo, esporta cotone e indaco e si basa sulla schiavitù (4 milioni di schiavi nel 1860)."],
+    ["Dalla secessione alla guerra","Lincoln vince le elezioni del 1860 senza voti del Sud: 11 Stati secedono e scoppia la guerra nell'aprile 1861."],
+    ["La fine e le conseguenze","Aprile 1865: vince il Nord, la schiavitù è abolita (XIII Emendamento). Nel 1898 gli USA sconfiggono la Spagna e conquistano le prime colonie."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:9,y:"1857–1914",t:"Imperialismo e colonialismo",g:"Quiz · 7 domande",k:"quiz",tg:70,q:5,
+ b:[["Perché le colonie","L'industria ha bisogno di materie prime e di mercati: i paesi europei (senza un entroterra come gli USA) conquistano Africa, Asia e Oceania."],
+    ["Dall'India alla Cina","Nel 1857 la Gran Bretagna prende il controllo diretto dell'India. Tra 1839 e 1860 le guerre dell'oppio impongono alla Cina il commercio illegale dell'oppio."],
+    ["La spartizione del mondo","Conferenza di Berlino 1884-85: la «corsa all'Africa». Guerre coloniali: anglo-zulu, italo-etiopica (Adua 1896), anglo-boera, boxer, russo-giapponese. Intanto il positivismo celebra scienza e progresso e Marx ed Engels pubblicano il Manifesto (1848)."]],
+ r:"Scegli la risposta giusta tra 4 proposte. Leggi la correzione: il cronometro ti aspetta."},
+{id:10,y:"1914",t:"Prova finale",g:"Vero o falso lampo · 10 domande",k:"vf",tg:40,
+ b:[["Tutto il fascicolo","Dal 1760 al 1914: cause inglesi, macchine, fabbrica e città, luddismo, società vittoriana, USA e secessione, imperialismo, positivismo e Marx."],
     ["Otto secondi","Per ogni affermazione hai 8 secondi per rispondere Vero o Falso. Altrimenti conta come errore."],
     ["La pagella","Completa questa prova per finire la tua pagella da agente."]],
  r:"Leggi l'affermazione e rispondi prima che la barra del tempo si svuoti."}];
 
 const QZ=[
-["Quando e dove comincia la Rivoluzione industriale?",["In Inghilterra, intorno al 1760","In Francia, nel 1789","Negli Stati Uniti, nel 1776","In Italia, nel 1861"],"Nella seconda metà del XVIII secolo in Inghilterra: macchine al posto del lavoro a mano e fabbriche al posto delle botteghe."],
+[["Quando e dove comienza la Rivoluzione industriale?",["In Inghilterra, intorno al 1760","In Francia, nel 1789","Negli Stati Uniti, nel 1776","In Italia, nel 1861"],"Nella seconda metà del XVIII secolo in Inghilterra: macchine al posto del lavoro a mano e fabbriche al posto delle botteghe."],
 ["Perché proprio in Inghilterra?",["C'erano carbone e ferro, capitali, stabilità politica e un impero coloniale","Perché c'erano più fiumi che altrove","Perché la popolazione era più istruita","Perché mancava la terra coltivabile"],"Monarchia parlamentare stabile, ricchezze dal commercio coloniale, giacimenti di carbone e ferro: la combinazione perfetta."],
 ["Cosa sono le «enclosures»?",["La recinzione delle terre comuni da parte dei grandi proprietari","Delle nuove macchine agricole","Delle leggi contro i sindacati","Delle miniere di carbone inglesi"],"I grandi proprietari recintano i terreni comuni: i contadini perdono i mezzi di sussistenza e vanno a lavorare in fabbrica."],
-["Quale materiale, insieme al ferro, alimenta le macchine inglesi?",["Il carbone fossile","Il petrolio","Il gas naturale","L'uranio"],"Il carbone (e il coke, ottenuto dal carbone) diventa la fonte di energia della rivoluzione industriale."],
-["Quale settore guida la prima industrializzazione?",["Il tessile, in particolare il cotone","Il siderurgico","L'automobilistico","L'elettronico"],"L'«età del cotone»: le prime fabbriche sono le filande e i cotonifici."],
-["Cosa brevetta James Watt nel 1769?",["Una macchina a vapore molto più efficiente","La prima locomotiva","Il telegrafo elettrico","La lampadina"],"Watt perfeziona la macchina a vapore di Newcomen: può muovere telai, poi treni e navi, dovunque ci sia carbone."],
-["Chi erano gli yeomen?",["Piccoli contadini-proprietari inglesi","Operai delle miniere","Grandi proprietari terrieri","Commercianti coloniali"],"Gli yeomen sono i piccoli proprietari contadini: con le enclosures molti perdono la terra e diventano proletari."]];
-
-const MEM=[
-["John Kay","Spoletta volante (1733)","Permette a un solo tessitore di lavorare più fili insieme: la tessitura accelera."],
-["James Hargreaves","Spinning Jenny (1764)","Filatrice multipla: un operaio aziona 8 fusi (poi fino a 80) contemporaneamente."],
-["Richard Arkwright","Water frame (1768)","Telaio meccanico ad acqua: la produzione di filato esplode nelle prime fabbriche."],
-["James Watt","Macchina a vapore (1769)","La perfeziona e la brevetta: energia potente e «trasportabile», basata sul carbone."],
-["Edmund Cartwright","Telaio meccanico (1785)","Meccanizza anche la tessitura: il cotone inglese diventa economico per tutti."],
-["George Stephenson","Locomotiva e ferrovia Liverpool-Manchester (1825-1830)","Il treno a vapore révolutionne i trasporti di merci e persone."]];
+["Cosa diventa la terra dopo le enclosures?",["Capitale","Proprietà dello Stato","Un bene gratuito per i contadini","Un deserto agricolo"],"La terra smette di essere fonte di potere politico e diventa capitale: chi ne è espulso diventa classe operaia."],
+["Quale combustibile alimenta le macchine inglesi?",["Il carbone fossile","Il petrolio","Il gas naturale","L'uranio"],"Il carbone (e il coke, ottenuto dal carbone) è la fonte di energia della rivoluzione industriale."],
+["Quale settore guida la prima industrializzazione?",["Il tessile, soprattutto il cotone","Il siderurgico","L'automobilistico","L'elettronico"],"L'«età del cotone»: le prime fabbriche sono filande e cotonifici."],
+["Chi perde la terra con le enclosures?",["I contadini e gli yeomen, i piccoli proprietari","I grandi aristocratici","I commercianti coloniali","I banchieri"],"Yeomen impoveriti e braccianti perdono i mezzi di sussistenza e si riversano nelle città."]],
+[
+["A cosa serve la spoletta volante di John Kay (1733)?",["A tessere più fili contemporaneamente, più veloce","A filare il cotone","A muovere i treni","A pompare l'acqua dalle miniere"],"Un solo tessitore può lavorare più fili insieme: la tessitura accelera."],
+["Cosa inventa James Hargreaves nel 1764?",["La Spinning Jenny, filatrice con 8 fusi (poi fino a 80)","Il telaio meccanico","La macchina a vapore","La locomotiva"],"Un operaio aziona molti fusi contemporaneamente: la filatura diventa velocissima."],
+["Cosa mette a punto Richard Arkwright nel 1768?",["Il water frame, telaio meccanico ad acqua","La spoletta volante","La pompa a vapore","Il telegrafo"],"La produzione di filato esplode nelle prime fabbriche."],
+["Cosa brevetta James Watt nel 1769?",["Una macchina a vapore molto più efficiente","La prima locomotiva","La lampadina elettrica","Il telefono"],"Watt perfeziona la macchina di Newcomen: energia potente, alimentata a carbone."],
+["Cosa inventa Edmund Cartwright nel 1785?",["Il telaio meccanico","La Spinning Jenny","La macchina a vapore","La nave a vapore"],"Meccanizza anche la tessitura: il cotone inglese diventa economico per tutti."],
+["Qual è il grande vantaggio della macchina a vapore rispetto ai mulini ad acqua?",["Si può installare dovunque ci sia carbone, non solo vicino ai fiumi","Consuma di più","È più lenta","Serve più operai"],"Le fabbriche non dipendono più dai corsi d'acqua: basta il carbone."],
+["Quali invenzioni rivoluzionano i trasporti?",["La nave a vapore (1807) e la ferrovia (1825)","Il cabaret e il cinema","Il telegrafo e la radio","La carrozza elettrica"],"Merci e persone viaggiano veloci su lunghe distanze: nel 1825 apre la prima ferrovia pubblica, Liverpool-Manchester."]],
+[
+["Chi erano i luddisti?",["Operai tessili che distruggevano le macchine nelle fabbriche","Grandi proprietari terrieri","Inventori di macchine","Sindacalisti americani"],"Prendono il nome dal leggendario operaio Ned Ludd."],
+["Perché protestavano contro le macchine?",["Le macchine causavano disoccupazione e salari bassi","Volevano più divertimenti in città","Non volevano la ferrovia","Non avevano carbone"],"La sostituzione della manodopera con le macchine crea grandi tensioni sociali."],
+["Come reagisce il governo britannico al luddismo?",["Leggi severe, pena di morte per chi distrugge le macchine, e l'invio dell'esercito","Niente, lascia fare","Regala carbone agli operai","Abolisce le fabbriche"],"Il movimento viene soffocato entro il 1816."],
+["Cosa nascono in Inghilterra nel 1824?",["I primi sindacati di operai","Le prime assicurazioni sanitarie","Le scuole pubbliche","I primi parchi urbani"],"Gruppi di operai che si uniscono per difendere salari e diritti."],
+["Come si chiamano in inglese i sindacati inglesi?",["Trade Unions","Works councils","Luddites","Enclosures"],"Ufficializzati nel 1868: sono la prima grande organizzazione dei lavoratori."],
+["Perché il luddismo è importante nella storia del lavoro?",["È una delle prime lotte per i diritti dei lavoratori","Ha inventato la macchina a vapore","Ha causato la guerra di secessione","Ha fondato il positivismo"],"Anche se represso, apre la strada ai sindacati e alle conquiste sociali."]],
+[
+["Quando le colonie americane ottengono l'indipendenza dalla Gran Bretagna?",["Nel 1783","Nel 1776","Nel 1825","Nel 1861"],"Dopo la guerra di indipendenza nascono gli Stati Uniti d'America."],
+["Cosa afferma la «dottrina Monroe» del 1825?",["Il continente americano è la sfera di influenza degli USA","Gli USA devono restare neutrali in Europa","Il cotone va esportato solo in Europa","La schiavitù va abolita dappertutto"],"Gli USA si difendono dall'influenza europea e cercano risorse e capitali in proprio."],
+["In quale direzione si espandono gli Stati Uniti?",["Verso ovest, oltre gli Appalachi, fino al Mississippi e al Pacifico","Solo verso nord, in Canada","Solo verso sud, in Messico","Restano confinati nelle tredici colonie originarie"],"Alla ricerca di terre fertili e carbone."],
+["Cosa si scopre nella valle del Mississippi negli anni 1820?",["Il carbone","L'oro","Il petrolio","Il ferro"],"L'espansione terriera coincide con la scoperta delle risorse energetiche."],
+["Quando entra a far parte degli USA il Texas?",["Tra il 1845 e il 1848","Nel 1776","Nel 1861","Nel 1898"],"L'espansione arriva fino alla costa Pacifica negli anni 1830-40."],
+["Cosa provoca la «corsa all'oro» del 1848?",["La scoperta dell'oro in California","La scoperta del petrolio in Texas","La guerra contro il Messico","La fine della schiavitù"],"Moltissime persone arrivano da tutto il mondo: la California si popola e i soldi dell'oro finanziano l'industria americana."],
+["In quale parte degli USA si concentra l'industria?",["Nel Nord del paese","Nel Sud","Sulla costa ovest","In Alaska"],"Il Nord è industriale e più popolato; il Sud resta agricole e schiavista."]],
+[
+["Qual è la differenza economica tra Nord e Sud degli USA?",["Il Nord è industriale, il Sud agricolo e schiavista","Il Sud è industriale, il Nord agricolo","Entrambi sono agricoli","Entrambi sono industriali"],"Il Sud produce cotone e indaco per l'esportazione e ha bisogno degli schiavi."],
+["Chi vince le elezioni presidenziali del 1860?",["Abraham Lincoln, senza alcun voto del Sud","George Washington","Jefferson Davis","Robert E. Lee"],"Il Partito Repubblicano è anti-schiavitù: il Sud si sente minacciato."],
+["Quanti Stati del Sud secedono formando la Confederazione?",["11","3","50","2"],"La guerra scoppia nell'aprile 1861."],
+["Cosa proclama Lincoln il 1° gennaio 1863?",["L'emancipazione degli schiavi nei territori confederati","La fine della guerra","L'indipendenza del Sud","La guerra contro la Spagna"],"La guerra diventa una lotta contro la schiavitù."],
+["Quali battaglie del 1863 segnano la svolta della guerra civile?",["Gettysburg e Vicksburg","Bull Run e Antietam","Yorktown e Saratoga","Lexington e Concord"],"A Gettysburg l'Unione ferma l'invasione del Nord; a Vicksburg prende il controllo del Mississippi."],
+["Come finisce la guerra di secessione?",["Nell'aprile 1865 con la vittoria del Nord e oltre 600.000 morti","Nel 1863 con la vittoria del Sud","Nel 1898 con la guerra contro la Spagna","Nel 1917 con l'ingresso nella Prima guerra mondiale"],"La schiavitù è abolita con il XIII Emendamento (1865)."],
+["Cosa succede negli USA nel 1898?",["Sconfiggono la Spagna e conquistano le prime colonie","Scoppia una guerra civile in Inghilterra","Inizia la Prima guerra mondiale","Viene inventata la macchina a vapore"],"Cuba, Porto Rico, Filippine e Guam passano agli Stati Uniti: nasce l'imperialismo americano."]],
+[
+["Perché i paesi industriali cercano le colonie?",["Per avere materie prime e mercati dove vendere i prodotti","Per trovare nuove terre per i contadini europei","Per diffondere la religione cristiana","Per costruire fabbriche in Africa"],"Senza un grande entroterra come gli USA, l'Europa deve trovare risorse e clienti oltreoceano."],
+["Quando la Gran Bretagna prende il controllo diretto dell'India?",["Nel 1857","Nel 1783","Nel 1848","Nel 1914"],"Dopo la rivolta dei sepoy, l'India passa dalla Compagnia delle Indie alla Corona britannica."],
+["Cosa sono le «guerre dell'oppio» (1839-1860)?",["Le guerre con cui la Gran Bretagna impone alla Cina il commercio illegale dell'oppio","Guerre per il tè cinese","Guerre contro l'India","Guerre americane contro il Messico"],"La Cina si ribella ma perde: la Gran Bretagna conquista il controllo economico del paese."],
+["Cosa decide la conferenza di Berlino del 1884-85?",["La spartizione dell'Africa tra le potenze europee","La pace mondiale","L'indipendenza delle colonie","La fine della schiavitù"],"Nasce la «corsa all'Africa»: frontiere arbitrarie e conquista violenta."],
+["Quali sono esempi di guerre coloniali tra 1880 e 1910?",["Anglo-zulu (1879), italo-etiopica (1895-96), anglo-boera (1899-1902), boxer (1899-1901)","La guerra di Crimea e quella franco-prussiana","Solo guerre in Europa","Nessuna, c'era la pace dappertutto"],"Ad Adua (1896) l'Italia subisce una grave sconfitta contro l'Etiopia."],
+["Cos'è il positivismo?",["Un movimento culturale che celebra la scienza e il progresso (1850-1900)","Un partito politico inglese","Una guerra coloniale","Una macchina industriale"],"Influenza filosofia, arte (Impressionismo) e letteratura (Naturalismo)."],
+["Cosa pubblicano Marx ed Engels nel 1848?",["Il Manifesto del Partito comunista","La Dichiarazione di indipendenza americana","Il Capitale","La dottrina Monroe"],"Analizzano la «lotta di classe» tra borghesia e proletariato: è il fondamento del socialismo."]]];
 
 const TRI=[
-["Si lavora la terra in famiglia, nel proprio cottage", "C","La vita contadina: ritmi decisi dalle stagioni e dal sole, produzione per il mercato locale."],
-["Mulini ad acqua lungo i fiumi forniscono l'energia", "C","Prima del vapore, le macchine si possono installare solo vicino all'acqua."],
-["Si lavora a domicilio nella propria bottega artigiana", "C","Il lavoro a domicilio è la norma prima delle fabbriche."],
-["Case in serie costruite in fretta, affitti che salgono", "F","Le città industriali crescono in modo caotico: case per gli operai, poche regole."],
-["12-16 ore al giorno in fabbrica, anche bambini di 6-7 anni", "F","Il lavoro minorile è una delle piaghe della prima industria."],
-["Le terre comuni vengono recintate dai grandi proprietari", "F","Le enclosures espellono i contadini dalle campagne verso le città."],
-["Macchine a vapore al carbone, dovunque serva", "F","Il vapore libera le fabbriche dal vincolo dei fiumi: basta il carbone."],
-["Manchester passa da 35.000 a 353.000 abitanti (1801-1841)", "F","L'urbanizzazione è rapidissima: le città esplodono di popolazione."],
-["Quartieri operai malsani, epidemie, fiumi inquinati", "F","Senza igiene e pianificazione, le periferie industriali sono危险的 e malsane."],
-["Ciminiere ovunque e aria irrespirabile a causa del carbone", "F","L'inquinamento industriale è il lato oscuro del progresso."],
-["I contadini senza terra si trasferiscono in città a cercare lavoro", "F","Nasce il proletariato urbano: salariati senza proprietà."],
-["La ricchezza si misura dalla terra posseduta", "C","Prima dell'industria il potere è della nobiltà terriera."],
-["La ricchezza si misura dal capitale e dalla fabbrica", "F","Dopo, conta la borghesia industriale: chi ha capitali prende il potere."]];
+[["Si lavora la terra in famiglia, nel proprio cottage","C","La vita contadina: ritmi decisi dalle stagioni e dal sole, produzione per il mercato locale."],
+["Mulini ad acqua lungo i fiumi forniscono l'energia","C","Prima del vapore, le macchine si possono installare solo vicino all'acqua."],
+["Si lavora a domicilio nella propria bottega artigiana","C","Il lavoro a domicilio è la norma prima delle fabbriche."],
+["La ricchezza si misura dalla terra posseduta","C","Prima dell'industria il potere è della nobiltà terriera."],
+["Case in serie costruite in fretta, affitti che salgono","F","Le città industriali crescono in modo caotico: case per gli operai, poche regole."],
+["12-16 ore al giorno in fabbrica, anche bambini di 6-7 anni","F","Il lavoro minorile è una delle piaghe della prima industria."],
+["Le terre comuni vengono recintate dai grandi proprietari","F","Le enclosures espellono i contadini dalle campagne verso le città."],
+["Macchine a vapore al carbone, dovunque serva","F","Il vapore libera le fabbriche dal vincolo dei fiumi: basta il carbone."],
+["Manchester passa da 35.000 a 353.000 abitanti (1801-1841)","F","L'urbanizzazione è rapidissima: le città esplodono di popolazione."],
+["Quartieri operai malsani, epidemie, fiumi inquinati","F","Senza igiene e pianificazione, le periferie industriali sono malsane."],
+["Ciminiere ovunque e aria irrespirabile a causa del carbone","F","L'inquinamento industriale è il lato oscuro del progresso."],
+["I contadini senza terra si trasferiscono in città a cercare lavoro","F","Nasce il proletariato urbano: salariati senza proprietà."],
+["La ricchezza si misura dal capitale e dalla fabbrica","F","Dopo, conta la borghesia industriale: chi ha capitali prende il potere."]],
+[["Quartieri eleganti a ovest della città, dove i venti non portano il fumo","B","I borghesi scelgono l'ovest: i venti dominanti tengono il fumo lontano dalle zone ricche."],
+["Periferie a est malsane e sovraffollate, costruite in fretta","P","Case in serie, affitti alti, epidemie e criminalità: è la vita del proletariato urbano."],
+["Cabaret, can-can, cinema, esposizioni universali, negozi e lusso","B","La bella vita borghese: nuovi divertimenti e vetrine del progresso."],
+["12-16 ore al giorno in fabbrica, anche bambini","P","Il lavoro minorile e gli orari disumani sono la dura realtà delle fabbriche."],
+["La «Grande puzza» di Londra (1858): il Tamigi irrespirabile","P","L'inquinamento colpisce fiumi e aria: in Inghilterra nasce la prima coscienza ecologica."],
+["Grandi viali, teatri, parchi: la skyline della città industriale","B","La città industriale diventa il centro della vita borghese."],
+["Impressionismo, Art Nouveau, cultura che prospera","B","Arte e cultura fioriscono nell'epoca del positivismo."],
+["Operai immigrati dalle campagne che arrivano nel Nord industriale","P","L'urbanizzazione attrae i contadini espulsi dalle enclosures."],
+["Salari bassi, case sovraffollate, senza igiene né pianificazione","P","Le città crescono in modo caotico: non c'è tempo per regole e fogne."],
+["La ricchezza e il capitale contano più della nascita","B","La società industriale premia borghesia e imprenditori, non la nobiltà terriera."],
+["Scoperte scientifiche e mediche che migliorano la vita (1850-1875)","B","Elettricità, medicina, nuove tecnologie: la fiducia nel progresso."],
+["Miniere e fabbriche dove si lavora in condizioni pericolose","P","Incidenti e malattie professionali sono frequenti."],
+["La stampa racconta grandezze e miserie dei mondi lontani","B","Esploratori e missionari inondano le esposizioni universali di racconti coloniali."]]];
 
 const ANA=[
 ["FABBRICA","Il luogo dove si producono i beni con le macchine e tanti operai sotto lo stesso tetto."],
 ["BORGHESIA","La classe dei proprietari di capitali e fabbriche, che prende il potere economico e politico."],
 ["SINDACATO","L'associazione di operai che si uniscono per difendere salari e diritti: in Inghilterra nascono nel 1824 (Trade Unions)."],
-["LOCOMOTIVA","La macchina a vapore su rotaia che dal 1825 révolutionne i trasporti."],
-["CARBONE","Il combustibile fossile che alimenta le macchine a vapore inglesi."]];
-
-const FR=[
-["1712","Pompa a vapore di Newcomen nelle miniere di carbone"],
-["1733","Spoletta volante di John Kay"],
-["1764","Spinning Jenny di Hargreaves"],
-["1769","Brevetto della macchina a vapore perfezionata da Watt"],
-["1785","Telaio meccanico di Cartwright"],
-["1807","Primo battello a vapore di Robert Fulton"],
-["1825","Prima ferrovia pubblica: Liverpool-Manchester"],
-["1833","Factory Act: limiti al lavoro dei bambini in fabbrica"],
-["1848","Manifesto del Partito comunista di Marx ed Engels"]];
+["LUDDISMO","Il movimento di protesta degli operai contro le macchine, dal leggendario Ned Ludd."],
+["IMPERIALISMO","La politica di conquista coloniale delle potenze europee, esplosa tra il 1885 e il 1914."]];
 
 const VF=[
-["La Rivoluzione industriale começa in Inghilterra intorno al 1760.",true,"Macchine al posto del lavoro a mano: è l'inizio di un cambiamento enorme."],
+["La Rivoluzione industriale comienza in Inghilterra intorno al 1760.",true,"Macchine al posto del lavoro a mano: è l'inizio di un cambiamento enorme."],
 ["Le enclosures recintano le terre comuni e spingono molti contadini verso le città.",true,"La terra diventa capitale; chi ne è espulso diventa operaio."],
 ["Carbone e ferro sono le materie prime chiave dell'industria inglese.",true,"Si trovano nel sottosuolo inglese e alimentano macchine e altiforni."],
-["James Watt brevetta la sua macchina a vapore nel 1769.",true,"Rende il vapore efficiente e «trasportabile»: poi muoverà treni e navi."],
+["James Watt brevetta la sua macchina a vapore nel 1769.",true,"Rende il vapore efficiente: poi muoverà treni e navi."],
 ["Il settore guía della prima industrializzazione è il siderurgico.",false,"È il tessile, soprattutto il cotone: l'«età del cotone»."],
-["Nel 1825 entra in funzione la prima ferrovia pubblica, Liverpool-Manchester.",true,"La locomotiva di Stephenson apre l'era dei trasporti veloci."],
-["Manchester passa da 35.000 a 353.000 abitanti tra il 1801 e il 1841.",true,"L'urbanizzazione è rapidissima."],
 ["La macchina a vapore può essere installata solo vicino ai fiumi.",false,"Proprio il suo vantaggio: basta il carbone, la si mette dovunque."],
-["I luddisti distruggono le macchine nelle fabbriche per difendere il lavoro.",true,"Prendono il nome dal leggendario Ned Ludd; il movimento è represso entro il 1816."],
-["I primi sindacati inglesi (Trade Unions) nascono nel 1824.",true,"Ufficializzati nel 1868: gli operai si uniscono per difendere i propri diritti."],
+["Manchester passa da 35.000 a 353.000 abitanti tra il 1801 e il 1841.",true,"L'urbanizzazione è rapidissima."],
+["I luddisti distruggono le macchine per difendere il lavoro; il movimento è represso entro il 1816.",true,"Prendono il nome dal leggendario Ned Ludd."],
+["I primi sindacati inglesi (Trade Unions) nascono nel 1824 e sono ufficializzati nel 1868.",true,"Gli operai si uniscono per difendere i propri diritti."],
 ["La guerra di secessione americana (1861-1865) finisce con la vittoria del Sud.",false,"Vince il Nord: la schiavitù è abolita con il XIII Emendamento (1865)."],
 ["Il Proclama di emancipazione di Lincoln è del 1° gennaio 1863.",true,"Trasforma la guerra in una lotta contro la schiavitù."],
+["Gli USA ottengono l'indipendenza nel 1783 e nel 1848 si scopre l'oro in California.",true,"L'espansione verso ovest porta risorse e coloni."],
 ["La conferenza di Berlino (1884-85) spartisce l'Africa tra le potenze europee.",true,"È l'inizio della «corsa all'Africa»."],
-["Il positivismo celebra il progresso e la fiducia nella scienza tra 1850 e 1900.",true,"Un movimento culturale che investe filosofia, arte e letteratura."],
-["Marx ed Engels pubblicano il Manifesto comunista nel 1848.",true,"Analizzano la lotta di classe tra borghesia e proletariato."],
+["Il positivismo celebra scienza e progresso tra il 1850 e il 1900.",true,"Influenza arte, letteratura e filosofia."],
+["Marx ed Engels pubblicano il Manifesto comunista nel 1848.",true,"Fondano l'analisi della lotta di classe."],
 ["Nel 1898 gli Stati Uniti sconfiggono la Spagna e conquistano le prime colonie.",true,"Cuba, Porto Rico, Filippine e Guam passano agli USA."]];
 
-const KEY='missione1850-v1';
+const KEY='missione1850-v2';
 let S={name:'',best:{},all:false,snd:true};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const passed=i=>((S.best[i]&&S.best[i].note)??-1)>=6;
@@ -483,7 +515,9 @@ function renderHome(){
   const notes=LV.map(l=>S.best[l.id]&&S.best[l.id].note).filter(n=>n!=null);
   const avg=notes.length?Math.round(notes.reduce((a,b)=>a+b,0)/notes.length*10)/10:null;
   $('#sStars').textContent=stars;$('#sDone').textContent=done;$('#sAvg').textContent=avg==null?'–':fr(avg);
-  $('#starTot').textContent='★ '+stars+'/18';
+  $('#sStarsLbl').textContent=`stelle su ${LV.length*3}`;
+  $('#sDoneLbl').textContent=`tappe superate su ${LV.length}`;
+  $('#starTot').textContent=`★ ${stars}/${LV.length*3}`;
   const curId=(LV.find(l=>isOpen(l.id)&&!passed(l.id))||{}).id;
   $('#route').innerHTML=LV.map(l=>{
     const b=S.best[l.id],o=isOpen(l.id),st=passed(l.id)?'done':o?'open':'lock';
@@ -499,7 +533,7 @@ function renderHome(){
 let cur=LV[0],G=null;
 function brief(id){
   cur=LV[id-1];
-  $('#bStep').textContent=`Tappa ${id} di 6 · ${cur.y}`;
+  $('#bStep').textContent=`Tappa ${id} di ${LV.length} · ${cur.y}`;
   $('#bTitle').textContent=cur.t;$('#bGame').textContent=cur.g;
   $('#bBlocks').innerHTML=cur.b.map(x=>`<div class="blk"><b>${x[0]}</b><p>${x[1]}</p></div>`).join('');
   $('#bRules').textContent=cur.r;
@@ -528,7 +562,7 @@ function hideFb(){$('#fb').hidden=true;document.body.classList.remove('fbOn')}
 
 /* gioco 1: quiz */
 function gQuiz(){
-  const qs=shuffle(QZ.slice());G.n=qs.length;let i=0;
+  const qs=shuffle(QZ[cur.q].slice());G.n=qs.length;let i=0;
   const show=()=>{
     const q=qs[i],op=shuffle(q[1].map((t,j)=>({t,c:j===0})));
     prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
@@ -546,41 +580,14 @@ function gQuiz(){
   show();
 }
 
-/* gioco 2: memory */
-function gMem(){
-  G.n=MEM.length;let fl=[],lock=false,found=0;
-  const cards=shuffle(MEM.flatMap((p,k)=>[{k,t:p[0],s:'p'},{k,t:p[1],s:'c'}]));
-  prog(`0/${G.n} coppie`);
-  stage().innerHTML=`<p class="hint">Gira due carte: un inventore e la sua invenzione. Trova le ${G.n} coppie!</p><div class="mem">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carta ${i+1}, coperta"><span class="in"><span class="bk">1850</span><span class="fc ${c.s}">${c.s==='p'?ICP:ICM}<span>${c.t}</span></span></span></button>`).join('')}</div><div class="fact" id="fact" aria-live="polite">Ogni coppia trovata svela un'informazione del fascicolo segreto.</div>`;
-  const els=[...stage().querySelectorAll('.mc')];
-  const hide=i=>{els[i].classList.remove('on');els[i].setAttribute('aria-label',`Carta ${i+1}, coperta`)};
-  els.forEach(el=>el.onclick=()=>{
-    const i=+el.dataset.i;if(lock||el.classList.contains('on'))return;
-    el.classList.add('on');el.setAttribute('aria-label',cards[i].t);fl.push(i);
-    if(fl.length<2)return;
-    const [a,b]=fl;fl=[];
-    if(cards[a].k===cards[b].k){
-      found++;G.ok=found;els[a].classList.add('ok');els[b].classList.add('ok');beep(true);
-      const p=MEM[cards[a].k];$('#fact').innerHTML=`<b>${p[0]} · ${p[1]}</b><br>${p[2]}`;
-      prog(`${found}/${G.n} coppie · ${G.err} err.`);
-      if(found===G.n){tPause();
-        G.summary=`${G.n} coppie · ${G.err} ${pl(G.err,'errore','errori')}`;G.revH='Il fascicolo degli inventori';
-        G.review=MEM.map(p=>`<li><b>${p[0]} – ${p[1]}</b>: ${p[2]}</li>`).join('');
-        setTimeout(()=>finish(Math.max(0,1-G.err/(2*G.n))),800)}
-    }else{
-      G.err++;lock=true;beep(false);prog(`${found}/${G.n} coppie · ${G.err} err.`);
-      setTimeout(()=>{hide(a);hide(b);lock=false},950);
-    }
-  });
-}
-
-/* gioco 3: smistamento */
+/* gioco 2: smistamento */
 function gTri(){
-  const cs=shuffle(TRI.slice());G.n=cs.length;let i=0;
-  const lab=v=>v==='C'?"Prima: la campagna":"Dopo: la città industriale";
+  const cs=shuffle(TRI[cur.q].slice());G.n=cs.length;let i=0;
+  const lab=v=>cur.q===0?(v==='C'?"Prima: la campagna":"Dopo: la città industriale"):(v==='B'?"Vita borghese":"Vita proletaria");
+  const labD=cur.q===0?["Prima: la campagna","Dopo: la città industriale"]:["Vita borghese","Vita proletaria"];
   const show=()=>{
     const c=cs[i];prog(`${G.ok} ✓ · ${i+1}/${G.n}`);
-    stage().innerHTML=`<p class="qn">Carta ${i+1} di ${G.n}</p><div class="card tcard">${c[0]}</div><div class="bins"><button class="bin d" data-v="C">${ICD}<span>Prima: la campagna</span></button><button class="bin t" data-v="F">${ICT}<span>Dopo: la città industriale</span></button></div>`;
+    stage().innerHTML=`<p class="qn">Carta ${i+1} di ${G.n}</p><div class="card tcard">${c[0]}</div><div class="bins"><button class="bin d" data-v="${cur.q===0?'C':'B'}">${ICD}<span>${labD[0]}</span></button><button class="bin t" data-v="${cur.q===0?'F':'P'}">${ICT}<span>${labD[1]}</span></button></div>`;
     const bs=[...stage().querySelectorAll('.bin')];
     bs.forEach(b=>b.onclick=()=>{
       tPause();const ok=b.dataset.v===c[1];
@@ -594,7 +601,7 @@ function gTri(){
   show();
 }
 
-/* gioco 4: anagrammi */
+/* gioco 3: anagrammi */
 function gAna(){
   G.n=ANA.length;let i=0,score=0,solved=0,hints=0;
   const next=()=>{i++;if(i<G.n){tResume();show()}else{
@@ -632,29 +639,7 @@ function gAna(){
   show();
 }
 
-/* gioco 5: linea del tempo */
-function gFrise(){
-  G.n=FR.length;let nx=0;const pool=shuffle(FR.map((e,i)=>i));let msg="Tocca l'evento più antico.";
-  const draw=()=>{
-    prog(`${nx}/${G.n} · ${G.err} err.`);
-    stage().innerHTML=`<p class="hint" id="fMsg" aria-live="polite">${msg}</p><div class="pool">${pool.filter(k=>k>=nx).map(k=>`<button class="ev" data-k="${k}">${FR[k][1]}</button>`).join('')}</div><h3 class="sub">La tua linea del tempo</h3><ol class="tl">${FR.slice(0,nx).map(e=>`<li><span class="dt">${e[0]}</span><span>${e[1]}</span></li>`).join('')||'<li class="empty">Ancora vuota…</li>'}</ol>`;
-    stage().querySelectorAll('.ev').forEach(b=>b.onclick=()=>{
-      const k=+b.dataset.k;
-      if(k===nx){nx++;G.ok=nx;beep(true);
-        if(nx===G.n){tPause();msg='Linea del tempo completata!';draw();
-          G.summary=`${G.err} ${pl(G.err,'errore','errori')} di cronologia`;G.revH='La cronologia da ricordare';
-          G.review=FR.map(e=>`<li><b>${e[0]}</b>: ${e[1]}</li>`).join('');
-          setTimeout(()=>finish(Math.max(0,1-G.err/G.n)),700);return}
-        msg='Ben fatto! Quale evento viene dopo?';draw();
-      }else{G.err++;beep(false);msg='Non ancora! Un altro evento è successo prima.';
-        $('#fMsg').textContent=msg;prog(`${nx}/${G.n} · ${G.err} err.`);
-        b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake')}
-    });
-  };
-  draw();
-}
-
-/* gioco 6: vero o falso lampo */
+/* gioco 4: vero o falso lampo */
 function gVF(){
   const qs=shuffle(VF.slice()).slice(0,10),LIM=8;G.n=qs.length;let i=0;
   const show=()=>{
@@ -676,7 +661,7 @@ function gVF(){
   show();
 }
 
-const GAMES={quiz:gQuiz,mem:gMem,tri:gTri,ana:gAna,frise:gFrise,vf:gVF};
+const GAMES={quiz:gQuiz,tri:gTri,ana:gAna,vf:gVF};
 
 /* fine tappa: voto su 10 */
 function finish(acc){
@@ -685,10 +670,10 @@ function finish(acc){
   const sp=t<=cur.tg?1:t>=2*cur.tg?0:(2*cur.tg-t)/cur.tg;
   const note=Math.min(10,Math.round(acc*(8.5+1.5*sp)*2)/2);
   const stars=note>=9?3:note>=7.5?2:note>=6?1:0;
-  const old=S.best[cur.id],wasOpen=cur.id<6&&isOpen(cur.id+1);
+  const old=S.best[cur.id],wasOpen=cur.id<LV.length&&isOpen(cur.id+1);
   const rec=!old||note>old.note||(note===old.note&&t<old.time);
   if(rec){S.best[cur.id]={note,stars,time:Math.round(t)};save()}
-  const unl=cur.id<6&&!wasOpen&&isOpen(cur.id+1);
+  const unl=cur.id<LV.length&&!wasOpen&&isOpen(cur.id+1);
   const pass=note>=6;
   $('#rStep').textContent=`Tappa ${cur.id} · ${cur.t}`;
   $('#rHead').textContent=pass?(stars===3?'Missione perfetta!':'Tappa superata!'):'Quasi… riprova!';
@@ -701,11 +686,11 @@ function finish(acc){
   if(!rec)m.push(`Il tuo record resta ${fr(old.note)}/10.`);
   if(unl)m.push(`<b>Tappa ${cur.id+1} sbloccata.</b>`);
   if(!pass)m.push('Serve almeno 6 per sbloccare la tappa successiva. Rileggi la scheda e riprova!');
-  if(pass&&cur.id===6)m.push('La tua pagella è pronta.');
+  if(pass&&cur.id===LV.length)m.push('La tua pagella è pronta.');
   $('#rMsg').innerHTML=m.join(' ');
   const nx=$('#rNext');
-  if(cur.id<6&&isOpen(cur.id+1)){nx.hidden=false;nx.textContent='Tappa successiva';nx.onclick=()=>brief(cur.id+1)}
-  else if(cur.id===6&&pass){nx.hidden=false;nx.textContent='Vedi la mia pagella';nx.onclick=renderBul}
+  if(cur.id<LV.length&&isOpen(cur.id+1)){nx.hidden=false;nx.textContent='Tappa successiva';nx.onclick=()=>brief(cur.id+1)}
+  else if(cur.id===LV.length&&pass){nx.hidden=false;nx.textContent='Vedi la mia pagella';nx.onclick=renderBul}
   else nx.hidden=true;
   $('#rRevH').textContent=G.revH;$('#rRev').innerHTML=G.review;$('#rRevBox').hidden=!G.review;
   renderHome();go('result');
@@ -728,7 +713,7 @@ function renderBul(){
   $('#bulAvg').textContent=avg==null?'–':fr(avg)+'/10';
   const all=LV.every(l=>passed(l.id)),n=notes.length;
   $('#bulAppr').textContent=avg==null?'Nessuna tappa giocata finora. La missione ti aspetta, agente!'
-    :!all?`${n} ${pl(n,'tappa giocata','tappe giocate')} su 6. Continua la missione per completare la pagella.`
+    :!all?`${n} ${pl(n,'tappa giocata','tappe giocate')} su ${LV.length}. Continua la missione per completare la pagella.`
     :avg>=9?'Ottimo lavoro! Conosci la società industriale come un vero storico.'
     :avg>=7.5?'Molto bene. Qualche dettaglio da ripassare e sarà perfetto.'
     :'Missione compiuta! Rigioca le tappe più deboli per guadagnare stelle.';
