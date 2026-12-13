@@ -28,11 +28,26 @@
   }
   .hotspot {
     position: absolute;
-    border: 2px dashed rgba(212,175,55,.0);
+    border: 2px dashed rgba(212,175,55,.55);
+    border-radius: 6px;
     cursor: pointer;
     transition: border-color .2s, background .2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background: rgba(0,0,0,.25);
+    font-size: 34px;
   }
-  .hotspot:hover { border-color: #d4af37; background: rgba(212,175,55,.12); }
+  .hotspot .hs-label {
+    font-size: 12px;
+    color: #e8dcc0;
+    background: rgba(0,0,0,.55);
+    padding: 1px 8px;
+    border-radius: 8px;
+  }
+  .hotspot:hover { border-color: #ffd700; background: rgba(212,175,55,.22); }
   #dialogue {
     margin-top: 8px;
     min-height: 84px;
@@ -121,19 +136,19 @@ const scenes = {
   cafe: {
     bg: 'linear-gradient(180deg,#3d2f22 0%,#2b2118 70%,#1c150e 100%)',
     hotspots: [
-      { id: 'menu',   x: 40,  y: 250, w: 110, h: 140, label: 'Menù del giorno' },
-      { id: 'jukebox',x: 620, y: 120, w: 120, h: 160, label: 'Jukebox' },
-      { id: 'door',   x: 360, y: 90,  w: 110, h: 250, label: 'Porta d\'uscita' },
-      { id: 'phone',  x: 180, y: 280, w: 70,  h: 50,  label: 'Telefono' },
-      { id: 'table',  x: 470, y: 300, w: 130, h: 80,  label: 'Tavolo 7' }
+      { id: 'menu',   x: 40,  y: 250, w: 110, h: 140, label: 'Menù del giorno', icon: '📋' },
+      { id: 'jukebox',x: 620, y: 120, w: 120, h: 160, label: 'Jukebox', icon: '🎵' },
+      { id: 'door',   x: 360, y: 90,  w: 110, h: 250, label: 'Porta d\'uscita', icon: '🚪' },
+      { id: 'phone',  x: 180, y: 280, w: 70,  h: 50,  label: 'Telefono', icon: '☎️' },
+      { id: 'table',  x: 470, y: 300, w: 130, h: 80,  label: 'Tavolo 7', icon: '☕' }
     ]
   },
   alley: {
     bg: 'linear-gradient(180deg,#1c2733 0%,#141b24 70%,#0d1116 100%)',
     hotspots: [
-      { id: 'gate',   x: 300, y: 60,  w: 200, h: 280, label: 'Cancello' },
-      { id: 'poster', x: 80,  y: 120, w: 130, h: 160, label: 'Manifesto' },
-      { id: 'bin',    x: 560, y: 260, w: 100, h: 110, label: 'Cassonetto' }
+      { id: 'gate',   x: 300, y: 60,  w: 200, h: 280, label: 'Cancello', icon: '⛓️' },
+      { id: 'poster', x: 80,  y: 120, w: 130, h: 160, label: 'Manifesto', icon: '📜' },
+      { id: 'bin',    x: 560, y: 260, w: 100, h: 110, label: 'Cassonetto', icon: '🗑️' }
     ]
   }
 };
@@ -220,6 +235,7 @@ function renderScene() {
     el.style.width = hs.w + 'px';
     el.style.height = hs.h + 'px';
     el.title = hs.label;
+    el.innerHTML = '<span>' + (hs.icon || '🔍') + '</span><span class="hs-label">' + hs.label + '</span>';
     el.onclick = () => interact(hs.id);
     scene.appendChild(el);
   });
@@ -321,10 +337,15 @@ function interact(id) {
   }
 }
 
-say('intro');
 renderScene();
 renderInventory();
-hint('Esplora la scena cliccando sulle zone evidenziate al passaggio del mouse.');
+hint('Premi "Gioca" per iniziare.');
+showOverlay(
+  '⚔ BROKEN SWORD: FUGA DAL CAFFÈ ⚔',
+  'Parigi, Caffè de la Chandelle. George Stobbart e la giornalista Nico Collard sono intrappolati dentro: la porta è sbarrata con un tastierino numerico e l\'unica via d\'uscita passa per il vicolo. Trova gli indizi, risolvi gli enigmi e scappa!',
+  '▶ Gioca',
+  () => { say('intro'); hint('Esplora la scena cliccando sugli oggetti.'); }
+);
 </script>
 </body>
 </html>
