@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Broken Sword: Fuga dal Caffè</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: #1a1410;
+    color: #e8dcc0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+  h1 { font-size: 22px; letter-spacing: 2px; color: #d4af37; margin-bottom: 8px; }
+  #game { width: 800px; max-width: 100%; }
+  #scene {
+    position: relative;
+    width: 100%;
+    height: 420px;
+    border: 3px solid #d4af37;
+    border-radius: 6px;
+    overflow: hidden;
+    background: #2b2118;
+  }
+  .hotspot {
+    position: absolute;
+    border: 2px dashed rgba(212,175,55,.0);
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+  }
+  .hotspot:hover { border-color: #d4af37; background: rgba(212,175,55,.12); }
+  #dialogue {
+    margin-top: 8px;
+    min-height: 84px;
+    background: #241c14;
+    border: 2px solid #6b5636;
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  #dialogue .speaker { color: #d4af37; font-weight: bold; }
+  #dialogue .next { float: right; color: #9fb4c7; font-size: 13px; cursor: pointer; }
+  #inventory {
+    margin-top: 8px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 44px;
+    background: #241c14;
+    border: 2px solid #6b5636;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  #inventory .label { color: #d4af37; font-size: 13px; margin-right: 4px; }
+  .item {
+    background: #3a2d1e;
+    border: 1px solid #d4af37;
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .item.selected { background: #d4af37; color: #1a1410; font-weight: bold; }
+  #hint { margin-top: 6px; font-size: 13px; color: #9fb4c7; min-height: 18px; }
+  #overlay {
+    position: absolute; inset: 0;
+    background: rgba(10,8,5,.92);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    z-index: 10;
+    padding: 20px;
+  }
+  #overlay h2 { color: #d4af37; margin-bottom: 12px; }
+  #overlay p { max-width: 520px; line-height: 1.5; margin-bottom: 16px; }
+  #overlay button {
+    font-family: inherit;
+    background: #d4af37;
+    border: none;
+    padding: 10px 26px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <h1>⚔ BROKEN SWORD: FUGA DAL CAFFÈ ⚔</h1>
+  <div id="game">
+    <div id="scene">
+      <div id="overlay">
+        <h2 id="ov-title"></h2>
+        <p id="ov-text"></p>
+        <button id="ov-btn"></button>
+      </div>
+    </div>
+    <div id="dialogue"><span class="next" id="next-btn">▶ continua</span><span id="dlg-text">...</span></div>
+    <div id="inventory"><span class="label">INVENTARIO:</span><span id="items"></span></div>
+    <div id="hint"></div>
+  </div>
+
+<script>
+const state = {
+  scene: 'cafe',
+  inventory: [],
+  selected: null,
+  flags: {},
+  dlgIndex: 0,
+  dialogues: []
+};
+
+const scenes = {
+  cafe: {
+    bg: 'linear-gradient(180deg,#3d2f22 0%,#2b2118 70%,#1c150e 100%)',
+    hotspots: [
+      { id: 'menu',   x: 40,  y: 250, w: 110, h: 140, label: 'Menù del giorno' },
+      { id: 'jukebox',x: 620, y: 120, w: 120, h: 160, label: 'Jukebox' },
+      { id: 'door',   x: 360, y: 90,  w: 110, h: 250, label: 'Porta d\'uscita' },
+      { id: 'phone',  x: 180, y: 280, w: 70,  h: 50,  label: 'Telefono' },
+      { id: 'table',  x: 470, y: 300, w: 130, h: 80,  label: 'Tavolo 7' }
+    ]
+  },
+  alley: {
+    bg: 'linear-gradient(180deg,#1c2733 0%,#141b24 70%,#0d1116 100%)',
+    hotspots: [
+      { id: 'gate',   x: 300, y: 60,  w: 200, h: 280, label: 'Cancello' },
+      { id: 'poster', x: 80,  y: 120, w: 130, h: 160, label: 'Manifesto' },
+      { id: 'bin',    x: 560, y: 260, w: 100, h: 110, label: 'Cassonetto' }
+    ]
+  }
+};
+
+const dialogues = {
+  intro: [
+    ['Nico', 'George, guarda quel tavolo... c\'è qualcosa di strano sotto il tovagliolo.'],
+    ['George', 'Nico, sei sicura che dobbiamo ficcanci in un\'altra di queste cospirazioni?'],
+    ['Nico', 'È il mio lavoro, George. E poi... guarda là. La porta è sbarrata. Dobbiamo uscire da qui.']
+  ],
+  menu: [
+    ['George', 'Il menù del giorno: "Zuppa di Templari". Sembra minaccioso. O delizioso.']
+  ],
+  jukebox: [
+    ['Nico', 'Il jukebox! C\'è un biglietto incastrato... "Il codice è l\'anno in cui i cavalieri si sono sciolti."'],
+    ['George', 'I Templari furono sciolti nel... 1312! Proviamo 1312 sul tastierino della porta.']
+  ],
+  phone: [
+    ['George', 'Il telefono è staccato. Nessuna linea. Classical.']
+  ],
+  table: [
+    ['Nico', 'Hai trovato una chiave arrugginita! Chissà cosa apre...'],
+    ['George', 'Forse il cassonetto nel vicolo. O la porta. Restiamo ottimisti.']
+  ],
+  doorCafe: [
+    ['George', 'La porta è chiusa a chiave... ma c\'è un tastierino numerico. Servirà un codice.'],
+    ['Nico', 'Torna al jukebox, George. Cerca indizi!']
+  ],
+  doorCafeCode: [
+    ['George', '1312... premiamo.'],
+    ['Nico', 'Funziona! La porta del retro si è aperta. Andiamo nel vicolo!']
+  ],
+  gate: [
+    ['George', 'Il cancello è chiuso con una catena e un lucchetto.'],
+    ['Nico', 'Usa la chiave arrugginita che hai trovato al tavolo!']
+  ],
+  gateOpen: [
+    ['Nico', 'Aperto! La via è libera, George.'],
+    ['George', 'Nico... grazie. Senza di te sarei ancora al tavolo 7 a ordinare zuppa.']
+  ],
+  poster: [
+    ['Nico', 'Un vecchio manifesto: "I cavalieri non si arrendono mai." Che incoraggiante.']
+  ],
+  bin: [
+    ['George', 'Nel cassonetto c\'è solo un vecchio giornale... "1312: l\'ordine viene sciolto". Interesting.']
+  ],
+  win: [
+    ['Nico', 'Siamo fuori! E abbiamo anche un indizio sui Templari.'],
+    ['George', 'La prossima avventura ci aspetta, Nico. Ma prima: un caffè. stavolta vero.']
+  ]
+};
+
+function say(key) {
+  state.dialogues = dialogues[key] || [['George', '...']];
+  state.dlgIndex = 0;
+  renderDialogue();
+}
+
+function renderDialogue() {
+  const d = state.dialogues[state.dlgIndex];
+  document.getElementById('dlg-text').innerHTML =
+    '<span class="speaker">' + d[0] + ':</span> ' + d[1];
+  document.getElementById('next-btn').style.visibility =
+    state.dlgIndex < state.dialogues.length - 1 ? 'visible' : 'hidden';
+}
+
+document.getElementById('next-btn').onclick = () => {
+  if (state.dlgIndex < state.dialogues.length - 1) {
+    state.dlgIndex++;
+    renderDialogue();
+  }
+};
+
+function renderScene() {
+  const s = scenes[state.scene];
+  const scene = document.getElementById('scene');
+  scene.style.background = s.bg;
+  document.querySelectorAll('.hotspot').forEach(h => h.remove());
+  s.hotspots.forEach(hs => {
+    const el = document.createElement('div');
+    el.className = 'hotspot';
+    el.style.left = hs.x + 'px';
+    el.style.top = hs.y + 'px';
+    el.style.width = hs.w + 'px';
+    el.style.height = hs.h + 'px';
+    el.title = hs.label;
+    el.onclick = () => interact(hs.id);
+    scene.appendChild(el);
+  });
+}
+
+function renderInventory() {
+  const box = document.getElementById('items');
+  box.innerHTML = state.inventory.length ? '' : '<span style="color:#777;font-size:13px">vuoto</span>';
+  state.inventory.forEach(it => {
+    const el = document.createElement('span');
+    el.className = 'item' + (state.selected === it ? ' selected' : '');
+    el.textContent = it;
+    el.onclick = () => {
+      state.selected = state.selected === it ? null : it;
+      renderInventory();
+    };
+    box.appendChild(el);
+  });
+}
+
+function hint(msg) {
+  document.getElementById('hint').textContent = msg;
+}
+
+function showOverlay(title, text, btnLabel, onClick) {
+  const ov = document.getElementById('overlay');
+  document.getElementById('ov-title').textContent = title;
+  document.getElementById('ov-text').textContent = text;
+  const btn = document.getElementById('ov-btn');
+  btn.textContent = btnLabel;
+  btn.onclick = () => { ov.style.display = 'none'; onClick(); };
+  ov.style.display = 'flex';
+}
+
+function addItem(item) {
+  if (!state.inventory.includes(item)) {
+    state.inventory.push(item);
+    renderInventory();
+  }
+}
+
+function interact(id) {
+  state.selected = state.selected; // keep selection
+  const f = state.flags;
+  if (state.scene === 'cafe') {
+    switch (id) {
+      case 'menu': say('menu'); hint('Forse il menù nasconde indizi...'); break;
+      case 'jukebox':
+        say('jukebox');
+        if (!f.jukeboxRead) { f.jukeboxRead = true; addItem('Biglietto del jukebox'); }
+        hint('Hai letto il biglietto: il codice è legato all\'anno 1312.');
+        break;
+      case 'phone': say('phone'); hint('Nessuna fortuna col telefono.'); break;
+      case 'table':
+        if (!f.keyTaken) { f.keyTaken = true; addItem('Chiave arrugginita'); say('table'); hint('Chiave presa!'); }
+        else { say('table'); hint('Hai già preso la chiave.'); }
+        break;
+      case 'door':
+        if (f.cafeUnlocked) { state.scene = 'alley'; say('doorCafeCode'); renderScene(); hint('Sei nel vicolo. Il cancello è chiuso con un lucchetto.'); }
+        else {
+          say('doorCafe');
+          hint('Tastierino numerico: inserisci 1312 (prova a cliccare di nuovo dopo aver letto il biglietto).');
+          if (f.jukeboxRead) {
+            f.cafeUnlocked = true;
+            setTimeout(() => say('doorCafeCode'), 100);
+          }
+        }
+        break;
+    }
+  } else if (state.scene === 'alley') {
+    switch (id) {
+      case 'gate':
+        if (state.selected === 'Chiave arrugginita') {
+          f.gateOpen = true;
+          say('gateOpen');
+          hint('Cancello aperto! Clicca di nuovo per uscire.');
+        } else {
+          say('gate');
+          hint(state.inventory.includes('Chiave arrugginita')
+            ? 'Seleziona la Chiave arrugginita dall\'inventario, poi clicca il cancello.'
+            : 'Ti serve una chiave. Forse l\'hai lasciata al tavolo del caffè...');
+        }
+        if (f.gateOpen && state.selected === 'Chiave arrugginita') {
+          // second click exits
+        }
+        break;
+      case 'poster': say('poster'); hint('1312... l\'anno maledetto.'); break;
+      case 'bin': say('bin'); hint('Il giornale conferma: 1312.'); break;
+    }
+    if (id === 'gate' && f.gateOpen && !f.escaped) {
+      // allow exit on next click after opening
+      if (f.gateWasOpen) {
+        f.escaped = true;
+        showOverlay('🎉 HAI VINTO!', 'George e Nico sono fuggiti dal caffè e hanno scoperto il primo indizio sui Templari: l\'anno 1312. La loro avventura è appena iniziata...', 'Rigioca', () => location.reload());
+      } else {
+        f.gateWasOpen = true;
+      }
+    }
+  }
+}
+
+say('intro');
+renderScene();
+renderInventory();
+hint('Esplora la scena cliccando sulle zone evidenziate al passaggio del mouse.');
+</script>
+</body>
+</html>
