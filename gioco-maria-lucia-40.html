@@ -521,6 +521,7 @@ function drawHUD(now) {
 
 function draw(now) {
   ctx.clearRect(0, 0, W, H);
+  if (!grid) return;
   drawMaze();
   drawCakesEmoji();
   if (state === 'playing' && now >= deathUntil) {
@@ -553,6 +554,7 @@ const keyMap = {
 };
 document.addEventListener('keydown', (ev) => {
   if (keyMap[ev.code]) {
+    if (!player) return;
     player.want = DIRS[keyMap[ev.code]];
     ev.preventDefault();
   } else if (ev.code === 'KeyP' && state === 'playing') {
@@ -576,6 +578,7 @@ canvas.addEventListener('touchmove', (ev) => {
   const dx = ev.touches[0].clientX - touchStart.x;
   const dy = ev.touches[0].clientY - touchStart.y;
   if (Math.abs(dx) > 24 || Math.abs(dy) > 24) {
+    if (!player) return;
     player.want = Math.abs(dx) > Math.abs(dy) ? DIRS[dx > 0 ? 'right' : 'left'] : DIRS[dy > 0 ? 'down' : 'up'];
     touchStart = { x: ev.touches[0].clientX, y: ev.touches[0].clientY };
   }
