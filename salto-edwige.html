@@ -140,7 +140,7 @@ function win() {
 function spawn() {
   const kind = Math.random();
   if (kind < 0.45) {
-    const r = 24 + Math.random() * 8;
+    const r = 31 + Math.random() * 9;
     obstacles.push({ type: "face", x: W + 40, w: r * 2, h: r * 2, r, scored: false });
   } else {
     const n = 2 + Math.floor(Math.random() * 3);
