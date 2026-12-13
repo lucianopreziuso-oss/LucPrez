@@ -153,7 +153,6 @@ function spawn() {
 function drawFace(o) {
   ctx.save();
   ctx.translate(o.x + o.r, GROUND + 2 - o.r);
-  ctx.rotate(Math.sin(t * 0.05 + o.x) * 0.08);
   ctx.beginPath(); ctx.arc(0, 0, o.r, 0, Math.PI * 2); ctx.closePath();
   ctx.fillStyle = "#fff"; ctx.fill();
   ctx.lineWidth = 3.5; ctx.strokeStyle = "#1d1711"; ctx.stroke();
