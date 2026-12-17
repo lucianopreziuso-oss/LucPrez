@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Questionario</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 600px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 1.4em; }
+    label { display: block; margin-top: 16px; font-weight: bold; }
+    input[type=text], input[type=email], textarea, select {
+      width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;
+    }
+    textarea { resize: vertical; }
+    button { margin-top: 20px; padding: 10px 24px; font-size: 1em; cursor: pointer; }
+    #msg { margin-top: 16px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>Questionario</h1>
+  <form id="q">
+    <label>Nome e Cognome *
+      <input type="text" name="nome" required>
+    </label>
+    <label>Indirizzo email genitori *
+      <input type="email" name="email" required>
+    </label>
+    <label>Presenza di animali domestici
+      <select name="animali">
+        <option value="nessuno">Nessuno</option>
+        <option value="cane">Cane</option>
+        <option value="gatto">Gatto</option>
+        <option value="coniglio">Coniglio</option>
+        <option value="uccelli">Uccelli</option>
+        <option value="pesci">Pesci</option>
+        <option value="rettili">Rettili</option>
+        <option value="altro">Altro</option>
+      </select>
+    </label>
+    <label>Situazioni alimentari speciali
+      <select name="alimentari">
+        <option value="nessuna">Nessuna</option>
+        <option value="vegetariano">Vegetariano</option>
+        <option value="vegano">Vegano</option>
+        <option value="senza glutine">Senza glutine</option>
+        <option value="senza lattosio">Senza lattosio</option>
+        <option value="kosher">Kosher</option>
+        <option value="halal">Halal</option>
+      </select>
+    </label>
+    <label>Impegni inderogabili (scrivi "nessuno" se assenti)
+      <textarea name="impegni" rows="3"></textarea>
+    </label>
+    <label>Tabù alimentari, allergie e intolleranze (scrivi "nessuno" se assenti)
+      <textarea name="tabu" rows="3"></textarea>
+    </label>
+    <label>Fobie (scrivi "nessuna" se assenti)
+      <textarea name="fobie" rows="3"></textarea>
+    </label>
+    <button type="submit">Invia</button>
+    <p id="msg"></p>
+  </form>
+
+  <script>
+    document.getElementById('q').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const f = e.target;
+      const payload = {
+        nome: f.nome.value.trim(),
+        email: f.email.value.trim(),
+        animali: f.animali.value,
+        alimentari: f.alimentari.value,
+        impegni: f.impegni.value.trim(),
+        tabu: f.tabu.value.trim(),
+        fobie: f.fobie.value.trim()
+      };
+      try {
+        await fetch('INSERISCI_URL_DEL_TUO_SCRIPT', {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        document.getElementById('msg').textContent = 'Risposta inviata, grazie!';
+        f.reset();
+      } catch (err) {
+        document.getElementById('msg').textContent = "Errore nell'invio, riprova.";
+      }
+    });
+  </script>
+</body>
+</html>
