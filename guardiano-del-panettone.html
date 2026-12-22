@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102a3a">
+<meta name="description" content="Un gioco di Natale per telefono: difendi la casa, caccia via i ladri e salva il panettone.">
+<title>Il guardiano del panettone 🎄</title>
+<style>
+:root{color-scheme:dark;--notte:#102a3a;--notte-chiara:#1d4354;--crema:#fff4d6;--oro:#ffd166;--rosso:#c94b4b;--verde:#3f7d64;--inchiostro:#17242b;--testo:#f7f2e7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;min-height:100%}
+body{background:radial-gradient(circle at 50% 0,#24536a 0,var(--notte) 48%,#091923 100%);color:var(--testo);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;touch-action:manipulation;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button:disabled{cursor:default;opacity:.45}
+.contenitore{width:min(calc(100% - 24px),520px);margin:0 auto;padding:12px 0 24px}
+.intestazione{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.intestazione h1{flex:1;margin:0;font-size:clamp(1.3rem,5.5vw,1.85rem);line-height:1.1;color:var(--crema)}
+.azioni{display:flex;gap:6px}
+.azioni button{min-height:44px;padding:7px 10px;border:1px solid #77909c;border-radius:12px;background:#173b4c;color:var(--testo);font-size:.85rem;font-weight:700}
+.pannello{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-bottom:10px}
+.dato{padding:7px 4px;border:1px solid #476575;border-radius:12px;background:rgba(9,25,35,.72);text-align:center}
+.dato .etichetta{display:block;color:#bfd0d8;font-size:.68rem;text-transform:uppercase;letter-spacing:.04em}
+.dato strong{display:block;margin-top:2px;color:var(--crema);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.area-gioco{position:relative;overflow:hidden;border:3px solid #e7c66d;border-radius:22px;background:#102c40;box-shadow:0 12px 35px rgba(0,0,0,.3)}
+canvas{display:block;width:100%;height:auto;touch-action:pan-y}
+.sovrapposizione{position:absolute;inset:0;display:grid;place-items:center;overflow-y:auto;padding:12px;background:rgba(7,22,32,.88);backdrop-filter:blur(3px)}
+.scheda{width:min(100%,350px);padding:14px;text-align:center}
+.occhiello{margin:0 0 5px;color:var(--oro);font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em}
+.scheda h2{margin:0 0 9px;color:var(--crema);font-size:clamp(1.55rem,7vw,2.15rem);line-height:1.08}
+.scheda p{margin:7px 0;font-size:clamp(.86rem,3.6vw,1rem);line-height:1.35}
+.scheda .istruzioni{color:#d5e2e7}
+.punteggio-esito{color:var(--oro);font-size:1.05rem!important;font-weight:800}
+.pulsante{border:0;border-radius:14px;font-weight:800}
+.primario{min-width:min(100%,240px);min-height:54px;margin-top:10px;padding:12px 22px;background:var(--oro);color:var(--inchiostro);box-shadow:0 4px 0 #a87322;font-size:1.05rem}
+.primario:active{transform:translateY(3px);box-shadow:0 1px 0 #a87322}
+.messaggio{display:flex;align-items:center;justify-content:center;min-height:48px;margin:8px 0;color:#ffe8a3;font-size:.95rem;font-weight:750;line-height:1.25;text-align:center}
+.comandi{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ingresso{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;min-height:74px;padding:10px;border:3px solid transparent;border-radius:16px;background:var(--crema);color:var(--inchiostro);box-shadow:0 4px 0 #9e8d6c;text-align:left;font-weight:800}
+.ingresso:active{transform:translateY(2px);box-shadow:0 2px 0 #9e8d6c}
+.ingresso .icona{font-size:1.75rem}
+.ingresso .numero{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#d9c9a7;font-size:.8rem}
+.ingresso.allerta{border-color:#fff3a6;background:#ffdf70;box-shadow:0 0 0 4px rgba(255,209,102,.25),0 4px 0 #a87322;animation:invito .55s infinite alternate}
+@keyframes invito{to{transform:scale(1.025);background:#fff0a6}}
+.aiuti{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
+.aiuto{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:9px;min-height:66px;padding:9px 12px;border:2px solid #66808c;border-radius:15px;background:#1d4354;color:var(--testo);text-align:left;font-weight:800}
+.aiuto .icona{font-size:1.65rem}
+.aiuto small{display:block;margin-top:2px;color:#c8d8df;font-weight:500}
+.suggerimenti{margin:12px 0 0;color:#bfd0d8;font-size:.8rem;line-height:1.4;text-align:center}
+@media(max-width:360px){.contenitore{width:calc(100% - 16px);padding-top:8px}.intestazione{gap:6px}.azioni button{padding:6px 8px}.pannello{gap:4px}.dato .etichetta{font-size:.6rem}.ingresso{gap:5px;padding:8px;font-size:.9rem}.ingresso .icona{font-size:1.45rem}.occhiello{display:none}.scheda{padding:6px}.scheda h2{margin-bottom:5px;font-size:1.4rem}.scheda p{margin:4px 0;font-size:.8rem;line-height:1.25}.primario{min-height:48px;margin-top:6px;padding:8px 16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="contenitore">
+<header class="intestazione">
+<h1>🎄 Il guardiano del panettone</h1>
+<div class="azioni">
+<button id="pulsantePausa" type="button" disabled>Pausa</button>
+<button id="pulsanteAudio" type="button" aria-pressed="true" aria-label="Disattiva audio">🔊 Audio</button>
+</div>
+</header>
+<section class="pannello" aria-label="Punteggi">
+<div class="dato"><span class="etichetta">Tempo</span><strong id="tempo">2:00</strong></div>
+<div class="dato"><span class="etichetta">Punti</span><strong id="punti">0</strong></div>
+<div class="dato"><span class="etichetta">Serie</span><strong id="serie">×1</strong></div>
+<div class="dato"><span class="etichetta">Regali</span><strong id="regali">3 su 3</strong></div>
+</section>
+<section class="area-gioco">
+<canvas id="scenario" width="420" height="400" role="img" aria-label="Una casa di Natale con porta, due finestre e camino. I ladri si avvicinano dai quattro lati."></canvas>
+<div id="sovrapposizione" class="sovrapposizione">
+<div class="scheda">
+<p class="occhiello">Una notte di Natale</p>
+<h2 id="titoloEsito">La famiglia è partita!</h2>
+<p id="testoEsito">Tu resti a fare la guardia. Proteggi i tre regali e il panettone per due minuti.</p>
+<p id="istruzioni" class="istruzioni">Tocca il comando che si illumina quando un ladro è vicino. Le difese consecutive moltiplicano i punti.</p>
+<p id="punteggioEsito" class="punteggio-esito" hidden></p>
+<button id="pulsanteGioca" class="pulsante primario" type="button">Inizia la guardia</button>
+</div>
+</div>
+</section>
+<p id="messaggio" class="messaggio" aria-live="polite">Tocca un comando illuminato: fuori i ladri!</p>
+<section class="comandi" aria-label="Difese della casa">
+<button class="ingresso" data-ingresso="finestraSinistra" type="button" aria-label="Difendi la finestra sinistra, tasto 1"><span class="icona">🪟</span><span>Finestra<br>sinistra</span><span class="numero">1</span></button>
+<button class="ingresso" data-ingresso="porta" type="button" aria-label="Difendi la porta, tasto 2"><span class="icona">🚪</span><span>Porta</span><span class="numero">2</span></button>
+<button class="ingresso" data-ingresso="finestraDestra" type="button" aria-label="Difendi la finestra destra, tasto 3"><span class="icona">🪟</span><span>Finestra<br>destra</span><span class="numero">3</span></button>
+<button class="ingresso" data-ingresso="camino" type="button" aria-label="Difendi il camino, tasto 4"><span class="icona">🏠</span><span>Camino</span><span class="numero">4</span></button>
+</section>
+<section class="aiuti" aria-label="Aiuti speciali">
+<button id="televisore" class="aiuto" type="button" disabled><span class="icona">📺</span><span>Televisore acceso<small>Rallenta tutti per 6 secondi</small></span></button>
+<button id="babboNatale" class="aiuto" type="button" disabled><span class="icona">🎅</span><span>Babbo Natale gonfiabile<small>Caccia via tutti i ladri presenti</small></span></button>
+</section>
+<p class="suggerimenti">Sul computer: tasti 1–4 per difendere, T per il televisore, B per Babbo Natale, P per la pausa e M per l’audio.<br>Nessuna installazione: questa pagina funziona anche senza connessione.</p>
+</main>
+<script>
+"use strict";
+const Larghezza = 420;
+const Altezza = 400;
+const DurataPartita = 120;
+const tela = document.getElementById("scenario");
+const pennello = tela.getContext("2d");
+const sovrapposizione = document.getElementById("sovrapposizione");
+const titoloEsito = document.getElementById("titoloEsito");
+const testoEsito = document.getElementById("testoEsito");
+const istruzioni = document.getElementById("istruzioni");
+const punteggioEsito = document.getElementById("punteggioEsito");
+const pulsanteGioca = document.getElementById("pulsanteGioca");
+const pulsantePausa = document.getElementById("pulsantePausa");
+const pulsanteAudio = document.getElementById("pulsanteAudio");
+const pulsanteTelevisore = document.getElementById("televisore");
+const pulsanteBabbo = document.getElementById("babboNatale");
+const elementoMessaggio = document.getElementById("messaggio");
+const elementoTempo = document.getElementById("tempo");
+const elementoPunti = document.getElementById("punti");
+const elementoSerie = document.getElementById("serie");
+const elementoRegali = document.getElementById("regali");
+const ingressi = {
+finestraSinistra:{nome:"Finestra sinistra",inizio:{x:12,y:120},fine:{x:140,y:225}},
+porta:{nome:"Porta",inizio:{x:210,y:395},fine:{x:210,y:330}},
+finestraDestra:{nome:"Finestra destra",inizio:{x:408,y:120},fine:{x:280,y:225}},
+camino:{nome:"Camino",inizio:{x:390,y:10},fine:{x:282,y:88}}
+};
+const ordineIngressi = ["finestraSinistra","porta","finestraDestra","camino"];
+const pulsantiIngresso = {};
+const movimentoRidotto = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)").matches : false;
+let contestoAudio = null;
+let ultimoTempo = 0;
+const stato = {
+modalita:"pronto",trascorso:0,punti:0,primato:leggiPrimato(),regali:3,serie:1,ladri:[],avvisi:[],
+generazione:1.2,rallentamento:0,televisoreUsato:false,babboUsato:false,babboTempo:0,
+audioSpento:false,eventoProssimo:0,attese:{finestraSinistra:0,porta:0,finestraDestra:0,camino:0}
+};
+const eventi = [
+{tempo:25,testo:"Allarme falso: era solo il gatto! 🐈"},
+{tempo:55,testo:"Uno zio è arrivato in anticipo: tutto a posto! 👋"},
+{tempo:85,testo:"Il vicino suona il campanello: che rompiscatole! 🔔"}
+];
+const stelle = Array.from({length:24},(_,i)=>({x:(i*83)%420,y:(i*47)%155,r:i%3===0?1.5:1}));
+const fiocchi = Array.from({length:34},(_,i)=>({x:(i*67)%420,y:(i*97)%400,velocita:8+(i%5)*3,raggio:1+(i%3)*.45}));
+
+function leggiPrimato(){
+try{return Math.max(0,parseInt(localStorage.getItem("guardiano-panettone-primato-v1"),10)||0)}catch(errore){return 0}
+}
+function salvaPrimato(){
+try{localStorage.setItem("guardiano-panettone-primato-v1",String(stato.primato))}catch(errore){}
+}
+function formatoTempo(valore){
+const secondi=Math.max(0,Math.ceil(valore));
+return Math.floor(secondi/60)+":"+String(secondi%60).padStart(2,"0");
+}
+function aggiornaPannello(){
+elementoTempo.textContent=formatoTempo(DurataPartita-stato.trascorso);
+elementoPunti.textContent=String(stato.punti);
+elementoSerie.textContent="×"+stato.serie;
+elementoRegali.textContent=stato.regali+" su 3";
+}
+function mostraMessaggio(testo){elementoMessaggio.textContent=testo}
+function vibra(schema){if(navigator.vibrate)navigator.vibrate(schema)}
+function suono(frequenza,durata=.08,tipo="sine",volume=.045,ritardo=0){
+if(stato.audioSpento)return;
+try{
+contestoAudio=contestoAudio||new (window.AudioContext||window.webkitAudioContext)();
+if(contestoAudio.state==="suspended")contestoAudio.resume();
+const inizio=contestoAudio.currentTime+ritardo;
+const oscillatore=contestoAudio.createOscillator();
+const guadagno=contestoAudio.createGain();
+oscillatore.type=tipo;
+oscillatore.frequency.setValueAtTime(frequenza,inizio);
+guadagno.gain.setValueAtTime(volume,inizio);
+guadagno.gain.exponentialRampToValueAtTime(.0001,inizio+durata);
+oscillatore.connect(guadagno);
+guadagno.connect(contestoAudio.destination);
+oscillatore.start(inizio);
+oscillatore.stop(inizio+durata);
+}catch(errore){}
+}
+function aggiornaAudio(){
+pulsanteAudio.textContent=stato.audioSpento?"🔇 Audio":"🔊 Audio";
+pulsanteAudio.setAttribute("aria-pressed",String(!stato.audioSpento));
+pulsanteAudio.setAttribute("aria-label",stato.audioSpento?"Attiva audio":"Disattiva audio");
+}
+function aggiungiAvviso(testo,id,colore="#fff4d6"){
+const punto=ingressi[id].fine;
+stato.avvisi.push({testo,x:punto.x,y:punto.y-35,vita:1,colore});
+}
+function posizioneLadro(ladro){
+const ingresso=ingressi[ladro.ingresso];
+const t=Math.max(0,Math.min(1,ladro.progresso));
+return{x:ingresso.inizio.x+(ingresso.fine.x-ingresso.inizio.x)*t,y:ingresso.inizio.y+(ingresso.fine.y-ingresso.inizio.y)*t};
+}
+function generaLadro(idScelto){
+const id=idScelto||ordineIngressi[Math.floor(Math.random()*ordineIngressi.length)];
+const difficolta=Math.min(1,stato.trascorso/DurataPartita);
+const durata=Math.max(4.2,7.8-Math.random()*1.8-difficolta*2.8);
+const ladro={ingresso:id,progresso:0,durata,stato:"avvicinamento",tempo:0,seme:Math.random()*10};
+stato.ladri.push(ladro);
+return ladro;
+}
+function prossimoIntervallo(){
+const difficolta=Math.min(1,stato.trascorso/DurataPartita);
+return(1.65-difficolta*.85)*(.8+Math.random()*.4);
+}
+function aggiornaComandi(){
+for(const id of ordineIngressi){
+const allerta=stato.modalita==="in-gioco"&&stato.ladri.some(ladro=>ladro.ingresso===id&&ladro.stato==="avvicinamento"&&ladro.progresso>=.58);
+const pulsante=pulsantiIngresso[id];
+pulsante.classList.toggle("allerta",allerta);
+pulsante.setAttribute("aria-label",(id==="porta"?"Difendi la porta":id==="camino"?"Difendi il camino":"Difendi la "+ingressi[id].nome.toLowerCase())+", tasto "+(ordineIngressi.indexOf(id)+1)+(allerta?", ladro vicino":""));
+}
+pulsanteTelevisore.disabled=stato.modalita!=="in-gioco"||stato.televisoreUsato;
+pulsanteBabbo.disabled=stato.modalita!=="in-gioco"||stato.babboUsato;
+}
+function inizioPartita(){
+stato.modalita="in-gioco";
+stato.trascorso=0;
+stato.punti=0;
+stato.regali=3;
+stato.serie=1;
+stato.ladri=[];
+stato.avvisi=[];
+stato.generazione=1.2;
+stato.rallentamento=0;
+stato.televisoreUsato=false;
+stato.babboUsato=false;
+stato.babboTempo=0;
+stato.eventoProssimo=0;
+for(const id of ordineIngressi)stato.attese[id]=0;
+ultimoTempo=0;
+sovrapposizione.hidden=true;
+pulsantePausa.disabled=false;
+pulsantePausa.textContent="Pausa";
+istruzioni.hidden=false;
+punteggioEsito.hidden=true;
+mostraMessaggio("La guardia inizia: tieni d’occhio i comandi!");
+aggiornaPannello();
+aggiornaComandi();
+suono(523,.1,"triangle",.05);
+suono(784,.16,"triangle",.05,.1);
+}
+function finePartita(vinto){
+if(stato.modalita!=="in-gioco")return;
+stato.modalita=vinto?"vinto":"perso";
+const nuovoPrimato=stato.punti>stato.primato;
+if(nuovoPrimato){stato.primato=stato.punti;salvaPrimato()}
+sovrapposizione.hidden=false;
+pulsantePausa.disabled=true;
+pulsanteGioca.textContent="Gioca ancora";
+titoloEsito.textContent=vinto?"Panettone salvo! 🎉":"Il panettone è stato preso!";
+testoEsito.textContent=vinto?"Sei arrivato a mezzanotte: casa salva e ladri in fuga!":"I ladri sono entrati tre volte. La prossima volta sarà meglio!";
+istruzioni.hidden=true;
+punteggioEsito.hidden=false;
+punteggioEsito.textContent=(nuovoPrimato?"Nuovo primato! ":"")+"Punti: "+stato.punti+" · Primato: "+stato.primato;
+mostraMessaggio(vinto?"Missione compiuta: panettone salvo!":"Accidenti! Ritenta la guardia.");
+aggiornaPannello();
+aggiornaComandi();
+if(vinto){[523,659,784,1047].forEach((nota,i)=>suono(nota,.2,"triangle",.06,i*.12))}else{suono(180,.3,"sawtooth",.05);suono(120,.35,"sawtooth",.05,.18)}
+}
+function alternaPausa(){
+if(stato.modalita==="in-gioco"){
+stato.modalita="pausa";
+sovrapposizione.hidden=false;
+titoloEsito.textContent="Pausa";
+testoEsito.textContent="Il panettone aspetta. Riprendi quando vuoi.";
+istruzioni.hidden=true;
+punteggioEsito.hidden=true;
+pulsanteGioca.textContent="Riprendi";
+pulsantePausa.textContent="Riprendi";
+mostraMessaggio("Partita in pausa.");
+aggiornaComandi();
+}else if(stato.modalita==="pausa"){
+stato.modalita="in-gioco";
+sovrapposizione.hidden=true;
+pulsanteGioca.textContent="Gioca ancora";
+pulsantePausa.textContent="Pausa";
+ultimoTempo=0;
+mostraMessaggio("Si riparte: occhi aperti!");
+aggiornaComandi();
+}
+}
+function difendi(id){
+if(stato.modalita!=="in-gioco"||!ingressi[id]||stato.attese[id]>0)return;
+stato.attese[id]=.22;
+const ladro=stato.ladri.filter(candidato=>candidato.ingresso===id&&candidato.stato==="avvicinamento"&&candidato.progresso>=.58).sort((a,b)=>b.progresso-a.progresso)[0];
+if(!ladro){
+aggiungiAvviso("Aspetta!",id);
+mostraMessaggio("Nessun ladro è abbastanza vicino: aspetta il comando illuminato.");
+suono(180,.06,"square",.025);
+aggiornaComandi();
+return;
+}
+ladro.stato="fuga";
+const punti=100*stato.serie;
+stato.punti+=punti;
+stato.serie=Math.min(5,stato.serie+1);
+aggiungiAvviso("+"+punti,id,"#ffd166");
+mostraMessaggio(stato.serie>2?"Ottima difesa! Serie ×"+(stato.serie-1)+".":"Ladro cacciato via! +"+punti+" punti.");
+suono(620,.08,"square",.04);
+suono(880,.12,"triangle",.05,.07);
+vibra(35);
+aggiornaPannello();
+aggiornaComandi();
+}
+function subisciIntrusione(ladro){
+if(stato.modalita!=="in-gioco")return;
+stato.regali-=1;
+stato.serie=1;
+aggiungiAvviso("Accidenti!",ladro.ingresso,"#ff9b8f");
+mostraMessaggio("Intrusione! È stato portato via un regalo.");
+suono(150,.25,"sawtooth",.06);
+vibra([70,40,70]);
+if(stato.regali<=0)finePartita(false);
+}
+function usaTelevisore(){
+if(stato.modalita!=="in-gioco"||stato.televisoreUsato)return;
+stato.televisoreUsato=true;
+stato.rallentamento=6;
+mostraMessaggio("Televisore acceso: i ladri rallentano per 6 secondi!");
+suono(440,.1,"square",.035);
+suono(554,.12,"square",.035,.1);
+aggiornaComandi();
+}
+function usaBabboNatale(){
+if(stato.modalita!=="in-gioco"||stato.babboUsato)return;
+const presenti=stato.ladri.filter(ladro=>ladro.stato==="avvicinamento");
+if(!presenti.length){mostraMessaggio("Babbo Natale è pronto, ma non ci sono ladri da cacciare!");return}
+for(const ladro of presenti)ladro.stato="fuga";
+stato.babboUsato=true;
+stato.babboTempo=1.8;
+mostraMessaggio("Babbo Natale gonfiabile ha cacciato "+presenti.length+(presenti.length===1?" ladro!":" ladri!"));
+suono(392,.12,"triangle",.05);
+suono(523,.12,"triangle",.05,.1);
+suono(659,.18,"triangle",.05,.2);
+vibra(45);
+aggiornaComandi();
+}
+function aggiorna(dt){
+if(stato.modalita!=="in-gioco")return;
+stato.trascorso=Math.min(DurataPartita,stato.trascorso+dt);
+stato.rallentamento=Math.max(0,stato.rallentamento-dt);
+stato.babboTempo=Math.max(0,stato.babboTempo-dt);
+for(const id of ordineIngressi)stato.attese[id]=Math.max(0,stato.attese[id]-dt);
+stato.generazione-=dt;
+if(stato.generazione<=0&&stato.trascorso<DurataPartita){generaLadro();stato.generazione=prossimoIntervallo()}
+const evento=eventi[stato.eventoProssimo];
+if(evento&&stato.trascorso>=evento.tempo){mostraMessaggio(evento.testo);stato.eventoProssimo+=1;suono(740,.07,"sine",.025)}
+for(const ladro of stato.ladri){
+if(ladro.stato==="avvicinamento"){
+const lentezza=stato.rallentamento>0?.45:1;
+ladro.progresso+=dt*lentezza/ladro.durata;
+if(ladro.progresso>=1){ladro.progresso=1;ladro.stato="entrato";ladro.tempo=.45;subisciIntrusione(ladro)}
+}else if(ladro.stato==="fuga"){
+ladro.progresso-=dt*1.7;
+}else if(ladro.stato==="entrato")ladro.tempo-=dt;
+}
+stato.ladri=stato.ladri.filter(ladro=>(ladro.stato!=="fuga"||ladro.progresso>0)&&(ladro.stato!=="entrato"||ladro.tempo>0));
+for(const avviso of stato.avvisi){avviso.vita-=dt;avviso.y-=dt*22}
+stato.avvisi=stato.avvisi.filter(avviso=>avviso.vita>0);
+aggiornaPannello();
+aggiornaComandi();
+if(stato.modalita==="in-gioco"&&stato.trascorso>=DurataPartita)finePartita(true);
+}
+function percorsoArrotondato(x,y,larghezza,altezza,raggio){
+const r=Math.min(raggio,larghezza/2,altezza/2);
+pennello.beginPath();
+pennello.moveTo(x+r,y);
+pennello.lineTo(x+larghezza-r,y);
+pennello.quadraticCurveTo(x+larghezza,y,x+larghezza,y+r);
+pennello.lineTo(x+larghezza,y+altezza-r);
+pennello.quadraticCurveTo(x+larghezza,y+altezza,x+larghezza-r,y+altezza);
+pennello.lineTo(x+r,y+altezza);
+pennello.quadraticCurveTo(x,y+altezza,x,y+altezza-r);
+pennello.lineTo(x,y+r);
+pennello.quadraticCurveTo(x,y,x+r,y);
+pennello.closePath();
+}
+function disegnaAlbero(tempo){
+pennello.fillStyle="#69452e";
+pennello.fillRect(55,285,14,45);
+for(let i=0;i<3;i++){
+pennello.beginPath();
+pennello.moveTo(62,190+i*38);
+pennello.lineTo(25+i*5,260+i*25);
+pennello.lineTo(99-i*5,260+i*25);
+pennello.closePath();
+pennello.fillStyle=["#2f6d55","#37775a","#3f8062"][i];
+pennello.fill();
+}
+const colori=["#ffd166","#ef6a67","#7cc7d9"];
+for(let i=0;i<9;i++){
+pennello.beginPath();
+pennello.arc(40+(i*19)%48,220+(i*31)%90,3,0,Math.PI*2);
+pennello.fillStyle=colori[i%3];
+pennello.globalAlpha=movimentoRidotto?1:.65+Math.sin(tempo*3+i)*.35;
+pennello.fill();
+}
+pennello.globalAlpha=1;
+pennello.font="24px system-ui";
+pennello.textAlign="center";
+pennello.fillText("⭐",62,190);
+}
+function disegnaCasa(tempo){
+pennello.fillStyle="#f0d39d";
+pennello.strokeStyle="#3b2d31";
+pennello.lineWidth=4;
+pennello.fillRect(110,160,200,170);
+pennello.strokeRect(110,160,200,170);
+pennello.fillStyle="#9e4343";
+pennello.beginPath();
+pennello.moveTo(88,170);
+pennello.lineTo(210,72);
+pennello.lineTo(332,170);
+pennello.closePath();
+pennello.fill();
+pennello.stroke();
+pennello.strokeStyle="#fff5df";
+pennello.lineWidth=9;
+pennello.lineCap="round";
+pennello.beginPath();
+pennello.moveTo(94,164);
+pennello.lineTo(210,76);
+pennello.lineTo(326,164);
+pennello.stroke();
+pennello.lineCap="butt";
+pennello.fillStyle="#805047";
+pennello.strokeStyle="#3b2d31";
+pennello.lineWidth=4;
+pennello.fillRect(265,88,35,62);
+pennello.strokeRect(265,88,35,62);
+pennello.fillStyle="#fff5df";
+pennello.fillRect(261,84,43,10);
+const coloreFinestra=stato.rallentamento>0?(Math.sin(tempo*12)>0?"#b9e7ff":"#8fc6e8"):"#ffd66b";
+for(const x of [122,262]){
+pennello.fillStyle=coloreFinestra;
+pennello.fillRect(x,205,36,43);
+pennello.strokeStyle="#3b2d31";
+pennello.lineWidth=4;
+pennello.strokeRect(x,205,36,43);
+pennello.beginPath();
+pennello.moveTo(x+18,205);pennello.lineTo(x+18,248);
+pennello.moveTo(x,226);pennello.lineTo(x+36,226);
+pennello.stroke();
+}
+percorsoArrotondato(185,250,50,80,5);
+pennello.fillStyle="#76503b";
+pennello.fill();
+pennello.strokeStyle="#3b2d31";
+pennello.lineWidth=4;
+pennello.stroke();
+pennello.beginPath();pennello.arc(224,291,4,0,Math.PI*2);pennello.fillStyle="#ffd166";pennello.fill();
+pennello.fillStyle="#f7e8c9";
+pennello.fillRect(177,326,66,7);
+const colori=["#ffd166","#ef6a67","#7cc7d9","#8ed081"];
+for(let i=0;i<9;i++){
+const x=112+i*24;
+const y=157-Math.sin(i/8*Math.PI)*70;
+pennello.beginPath();pennello.arc(x,y,4,0,Math.PI*2);pennello.fillStyle=colori[i%4];pennello.fill();
+}
+for(let i=0;i<stato.regali;i++){
+const x=145+i*25;
+pennello.fillStyle=["#c94b4b","#3f7d64","#d39b36"][i];
+pennello.fillRect(x,310,20,20);
+pennello.fillStyle="#fff0b8";
+pennello.fillRect(x+8,310,4,20);
+pennello.fillRect(x,317,20,4);
+}
+pennello.fillStyle="#8a5a3b";
+pennello.fillRect(274,306,48,7);
+pennello.fillRect(280,313,5,17);
+pennello.fillRect(311,313,5,17);
+pennello.beginPath();
+pennello.moveTo(280,303);
+pennello.quadraticCurveTo(298,274,316,303);
+pennello.closePath();
+pennello.fillStyle="#d99b45";
+pennello.fill();
+pennello.strokeStyle="#7b4b2a";
+pennello.lineWidth=2;
+pennello.stroke();
+pennello.fillStyle="#fff0c2";
+pennello.fillRect(285,294,26,5);
+}
+function disegnaLadro(ladro,tempo){
+const punto=posizioneLadro(ladro);
+const scala=.72+Math.max(0,ladro.progresso)*.28;
+pennello.save();
+pennello.translate(punto.x,punto.y);
+pennello.scale(scala,scala);
+if(ladro.stato==="fuga")pennello.rotate(Math.sin(tempo*18+ladro.seme)*.18);
+pennello.globalAlpha=ladro.stato==="entrato"?Math.max(0,ladro.tempo/.45):1;
+pennello.fillStyle="rgba(0,0,0,.25)";
+pennello.beginPath();pennello.ellipse(0,15,18,5,0,0,Math.PI*2);pennello.fill();
+pennello.strokeStyle="#20262c";
+pennello.lineWidth=5;
+const passo=movimentoRidotto?0:Math.sin(tempo*10+ladro.seme)*5;
+pennello.beginPath();pennello.moveTo(-6,8);pennello.lineTo(-7+passo,18);pennello.moveTo(6,8);pennello.lineTo(7-passo,18);pennello.stroke();
+pennello.fillStyle="#8a5a3b";
+pennello.beginPath();pennello.arc(15,-1,11,0,Math.PI*2);pennello.fill();
+percorsoArrotondato(-11,-12,22,25,4);
+pennello.fillStyle="#f4f0df";pennello.fill();
+pennello.strokeStyle="#27303a";pennello.lineWidth=4;
+for(let y=-7;y<11;y+=7){pennello.beginPath();pennello.moveTo(-10,y);pennello.lineTo(10,y);pennello.stroke()}
+pennello.beginPath();pennello.arc(0,-21,12,0,Math.PI*2);pennello.fillStyle="#d89b72";pennello.fill();
+pennello.fillStyle="#27303a";
+pennello.fillRect(-12,-25,24,9);
+pennello.beginPath();pennello.arc(0,-29,12,Math.PI,Math.PI*2);pennello.fill();
+pennello.fillStyle="#fff";
+pennello.beginPath();pennello.arc(-4,-21,1.5,0,Math.PI*2);pennello.arc(4,-21,1.5,0,Math.PI*2);pennello.fill();
+pennello.restore();
+if(ladro.stato==="avvicinamento"&&ladro.progresso>=.58){
+pennello.font="bold 20px system-ui";
+pennello.textAlign="center";
+pennello.lineWidth=4;
+pennello.strokeStyle="#17242b";
+pennello.strokeText("!",punto.x,punto.y-42);
+pennello.fillStyle="#ffd166";
+pennello.fillText("!",punto.x,punto.y-42);
+}
+}
+function disegna(tempo){
+const sfondo=pennello.createLinearGradient(0,0,0,Altezza);
+sfondo.addColorStop(0,"#102a43");
+sfondo.addColorStop(1,"#285466");
+pennello.fillStyle=sfondo;
+pennello.fillRect(0,0,Larghezza,Altezza);
+for(const stella of stelle){pennello.beginPath();pennello.arc(stella.x,stella.y,stella.r,0,Math.PI*2);pennello.fillStyle="#fff4d6";pennello.globalAlpha=.7;pennello.fill()}
+pennello.globalAlpha=1;
+pennello.beginPath();pennello.arc(62,58,25,0,Math.PI*2);pennello.fillStyle="#fff0c2";pennello.fill();
+pennello.beginPath();pennello.arc(72,50,24,0,Math.PI*2);pennello.fillStyle="#102a43";pennello.fill();
+pennello.fillStyle="#d7e5df";
+pennello.beginPath();pennello.moveTo(0,330);pennello.quadraticCurveTo(110,310,220,332);pennello.quadraticCurveTo(330,310,420,330);pennello.lineTo(420,400);pennello.lineTo(0,400);pennello.closePath();pennello.fill();
+disegnaAlbero(tempo);
+disegnaCasa(tempo);
+for(const id of ordineIngressi){
+const ingresso=ingressi[id];
+const allerta=stato.ladri.some(ladro=>ladro.ingresso===id&&ladro.stato==="avvicinamento"&&ladro.progresso>=.58);
+if(allerta&&stato.modalita==="in-gioco"){
+pennello.beginPath();pennello.arc(ingresso.fine.x,ingresso.fine.y,25+(movimentoRidotto?0:Math.sin(tempo*8)*4),0,Math.PI*2);pennello.strokeStyle="#ffd166";pennello.lineWidth=4;pennello.globalAlpha=.8;pennello.stroke();pennello.globalAlpha=1;
+}
+}
+const ordinati=[...stato.ladri].sort((a,b)=>a.progresso-b.progresso);
+for(const ladro of ordinati)disegnaLadro(ladro,tempo);
+for(const fiocco of fiocchi){
+const y=movimentoRidotto?fiocco.y:(fiocco.y+tempo*fiocco.velocita)%Altezza;
+const x=fiocco.x+(movimentoRidotto?0:Math.sin(tempo+fiocco.y)*7);
+pennello.beginPath();pennello.arc(x,y,fiocco.raggio,0,Math.PI*2);pennello.fillStyle="rgba(255,255,255,.75)";pennello.fill();
+}
+if(stato.babboTempo>0){pennello.font="52px system-ui";pennello.textAlign="center";pennello.fillText("🎅",210,135)}
+for(const avviso of stato.avvisi){
+pennello.globalAlpha=Math.min(1,avviso.vita*2);
+pennello.font="bold 18px system-ui";
+pennello.textAlign="center";
+pennello.lineWidth=4;
+pennello.strokeStyle="#17242b";
+pennello.strokeText(avviso.testo,avviso.x,avviso.y);
+pennello.fillStyle=avviso.colore;
+pennello.fillText(avviso.testo,avviso.x,avviso.y);
+}
+pennello.globalAlpha=1;
+}
+function ciclo(ora){
+if(!ultimoTempo)ultimoTempo=ora;
+const dt=Math.min(.05,Math.max(0,(ora-ultimoTempo)/1000));
+ultimoTempo=ora;
+aggiorna(dt);
+disegna(ora/1000);
+requestAnimationFrame(ciclo);
+}
+document.querySelectorAll("[data-ingresso]").forEach(pulsante=>{
+const id=pulsante.dataset.ingresso;
+pulsantiIngresso[id]=pulsante;
+pulsante.addEventListener("click",()=>difendi(id));
+});
+pulsanteGioca.addEventListener("click",()=>{if(stato.modalita==="pausa")alternaPausa();else inizioPartita()});
+pulsantePausa.addEventListener("click",alternaPausa);
+pulsanteAudio.addEventListener("click",()=>{stato.audioSpento=!stato.audioSpento;aggiornaAudio();if(!stato.audioSpento)suono(660,.08)});
+pulsanteTelevisore.addEventListener("click",usaTelevisore);
+pulsanteBabbo.addEventListener("click",usaBabboNatale);
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&stato.modalita==="in-gioco")alternaPausa()});
+document.addEventListener("keydown",evento=>{
+if(evento.repeat||evento.ctrlKey||evento.metaKey||evento.altKey)return;
+const tasti={"1":"finestraSinistra","2":"porta","3":"finestraDestra","4":"camino"};
+const chiave=evento.key.toLowerCase();
+if(tasti[evento.key]){evento.preventDefault();difendi(tasti[evento.key])}
+else if(chiave==="t"){evento.preventDefault();usaTelevisore()}
+else if(chiave==="b"){evento.preventDefault();usaBabboNatale()}
+else if(chiave==="p"){evento.preventDefault();alternaPausa()}
+else if(chiave==="m"){evento.preventDefault();stato.audioSpento=!stato.audioSpento;aggiornaAudio()}
+});
+aggiornaPannello();
+aggiornaComandi();
+aggiornaAudio();
+requestAnimationFrame(ciclo);
+</script>
+</body>
+</html>
