@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#102a3a">
-<meta name="description" content="Un gioco di Natale per telefono: difendi la casa, caccia via i ladri e salva il panettone.">
-<title>Il guardiano del panettone 🎄</title>
+<meta name="description" content="Il gioco di Natale di Raffaele: difendi la casa, caccia via i ladri e salva il panettone.">
+<title>Raffaele, il guardiano del panettone 🎄</title>
 <style>
 :root{color-scheme:dark;--notte:#102a3a;--notte-chiara:#1d4354;--crema:#fff4d6;--oro:#ffd166;--rosso:#c94b4b;--verde:#3f7d64;--inchiostro:#17242b;--testo:#f7f2e7}
 *{box-sizing:border-box}
@@ -56,7 +56,7 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y}
 <body>
 <main class="contenitore">
 <header class="intestazione">
-<h1>🎄 Il guardiano del panettone</h1>
+<h1>🎄 Raffaele, il guardiano del panettone</h1>
 <div class="azioni">
 <button id="pulsantePausa" type="button" disabled>Pausa</button>
 <button id="pulsanteAudio" type="button" aria-pressed="true" aria-label="Disattiva audio">🔊 Audio</button>
@@ -73,7 +73,7 @@ canvas{display:block;width:100%;height:auto;touch-action:pan-y}
 <div id="sovrapposizione" class="sovrapposizione">
 <div class="scheda">
 <p class="occhiello">Una notte di Natale</p>
-<h2 id="titoloEsito">La famiglia è partita!</h2>
+<h2 id="titoloEsito">Raffaele, la famiglia è partita!</h2>
 <p id="testoEsito">Tu resti a fare la guardia. Proteggi i tre regali e il panettone per due minuti.</p>
 <p id="istruzioni" class="istruzioni">Tocca il comando che si illumina quando un ladro è vicino. Le difese consecutive moltiplicano i punti.</p>
 <p id="punteggioEsito" class="punteggio-esito" hidden></p>
@@ -247,8 +247,8 @@ if(nuovoPrimato){stato.primato=stato.punti;salvaPrimato()}
 sovrapposizione.hidden=false;
 pulsantePausa.disabled=true;
 pulsanteGioca.textContent="Gioca ancora";
-titoloEsito.textContent=vinto?"Panettone salvo! 🎉":"Il panettone è stato preso!";
-testoEsito.textContent=vinto?"Sei arrivato a mezzanotte: casa salva e ladri in fuga!":"I ladri sono entrati tre volte. La prossima volta sarà meglio!";
+titoloEsito.textContent=vinto?"Panettone salvo, Raffaele! 🎉":"Il panettone è stato preso!";
+testoEsito.textContent=vinto?"Raffaele, sei arrivato a mezzanotte: casa salva e ladri in fuga!":"I ladri sono entrati tre volte. La prossima volta sarà meglio!";
 istruzioni.hidden=true;
 punteggioEsito.hidden=false;
 punteggioEsito.textContent=(nuovoPrimato?"Nuovo primato! ":"")+"Punti: "+stato.punti+" · Primato: "+stato.primato;
